@@ -1,0 +1,679 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Growth Rocks | Obsidian &amp; Crimson</title>
+<meta content="Cinematic, conversion-obsessed websites for brands that refuse to look ordinary. Growth-focused web design and development." name="description">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:ital,wght@0,100..900;1,100..900&amp;family=JetBrains+Mono:wght@400;600&amp;family=Hanken+Grotesk:wght@400;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#FF0000",
+                        "on-primary": "#FFFFFF",
+                        "background": "#000000",
+                        "on-background": "#FFFFFF",
+                        "surface": "#000000",
+                        "on-surface": "#E2E2E2",
+                        "surface-variant": "#111111",
+                        "on-surface-variant": "#BBBBBB",
+                        "outline": "#FF0000",
+                        "outline-variant": "#330000"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0px",
+                        "lg": "0px",
+                        "xl": "0px",
+                        "full": "0px"
+                    },
+                    "spacing": {
+                        "stack-lg": "48px",
+                        "section-gap": "160px",
+                        "stack-md": "24px",
+                        "stack-sm": "8px",
+                        "gutter": "32px",
+                        "container-max": "1440px"
+                    },
+                    "fontFamily": {
+                        "display-2xl": ["Anybody"],
+                        "display-lg-mobile": ["Anybody"],
+                        "body-md": ["Hanken Grotesk"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "headline-md": ["Anybody"],
+                        "display-lg": ["Anybody"],
+                        "label-caps": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "display-2xl": ["120px", {"lineHeight": "0.95", "letterSpacing": "-0.06em", "fontWeight": "900"}],
+                        "display-lg-mobile": ["48px", {"lineHeight": "1.0", "letterSpacing": "-0.04em", "fontWeight": "900"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                        "body-lg": ["20px", {"lineHeight": "1.6", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                        "headline-md": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                        "display-lg": ["84px", {"lineHeight": "1.0", "letterSpacing": "-0.05em", "fontWeight": "900"}],
+                        "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.2em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #000000;
+            color: #FFFFFF;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .crimson-card {
+            background: #000000;
+            border: 1px solid #330000;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .crimson-card:hover {
+            border-color: #FF0000;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.15);
+        }
+
+        .primary-btn {
+            background: #FF0000;
+            color: #000000;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: all 0.3s ease;
+            border: 1px solid #FF0000;
+        }
+
+        .primary-btn:hover {
+            background: #000000;
+            color: #FF0000;
+            box-shadow: 0 0 15px #FF0000;
+        }
+
+        .outline-btn {
+            border: 1px solid #FF0000;
+            color: #FF0000;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: all 0.3s ease;
+        }
+
+        .outline-btn:hover {
+            background: #FF0000;
+            color: #000000;
+        }
+
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal-on-scroll.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .crimson-glow-text {
+            color: #FFFFFF;
+            text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+        }
+
+        .custom-cursor {
+            width: 12px;
+            height: 12px;
+            background: #FF0000;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: normal;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s ease-out;
+        }
+
+        .spotlight {
+            position: fixed;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(255,0,0,0.08) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 1;
+            transform: translate(-50%, -50%);
+            will-change: transform;
+        }
+
+        .animate-scroll {
+            display: flex;
+            animation: scroll 40s linear infinite;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        
+        .nav-link {
+            @apply text-on-surface-variant hover:text-primary transition-colors font-label-caps relative after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[1px] after:bg-primary after:transition-all hover:after:w-full;
+        }
+
+        #shader-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .noise-overlay {
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        .sharp-border {
+            border: 1px solid #330000;
+        }
+
+        .red-line {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #FF0000, transparent);
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md bg-background text-on-background">
+<div class="custom-cursor" id="cursor"></div>
+<!-- TopNavBar -->
+<nav aria-label="Main navigation" class="fixed top-0 w-full z-50 bg-background border-b border-primary/20 h-20" role="navigation">
+<div class="flex justify-between items-center h-full px-gutter max-w-container-max mx-auto">
+<a aria-label="Growth Rocks Home" class="h-12 flex items-center" href="#">
+<img alt="Growth Rocks Logo" class="h-full w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDX64nhhm57L4EoO8fFMXdtaxNd8o9MsXlykJxfG-TgIboaCAeGqI7kxnfZOqcO3lCQYRafHZCcTzvt4L-4A28vogWbcamLdsX5O25FMoUY_9akxlzNOAKtWJ6bbkTwwj_g7df8Odma0BrZHXM-3u_bnY3v2Ca5Xg4JINACuAlgGYv29BwyguEWXeHaZ_T4z7POjSoN5PenoEE61ibucIENklzWVU3MWSb3rgEi95f7wq8AC2u49KcT2mrThjDTE2vUbFHfjMDFo2s">
+</a>
+<div class="hidden md:flex gap-10 items-center">
+<a class="nav-link uppercase" href="#about">About</a>
+<a class="nav-link uppercase" href="#services">Services</a>
+<a class="nav-link uppercase" href="#portfolio">Portfolio</a>
+<a class="nav-link uppercase" href="#pricing">Pricing</a>
+<a class="nav-link uppercase" href="#why-me">Why Me</a>
+<a class="nav-link uppercase" href="#contact">Contact</a>
+</div>
+<button aria-label="Start a Project" class="primary-btn px-8 py-3 text-xs tracking-widest font-black">START PROJECT</button>
+</div>
+</nav>
+<main class="pt-20">
+<!-- Hero Section -->
+<section class="relative min-h-[95vh] flex items-center justify-center overflow-hidden px-gutter border-b border-primary/10">
+<div class="absolute inset-0 z-0">
+<canvas id="shader-canvas"></canvas>
+<div class="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background opacity-90"></div>
+<div class="noise-overlay"></div>
+</div>
+<div class="spotlight" id="spotlight"></div>
+<div class="relative z-10 text-center max-w-6xl pt-12">
+<div class="inline-flex items-center gap-3 px-6 py-2 border border-primary/40 bg-black mb-12 reveal-on-scroll">
+<span class="w-2 h-2 bg-primary animate-ping"></span>
+<span class="text-label-caps uppercase tracking-[0.3em] text-primary text-[11px] font-bold">STATUS: RECRUITING · 2 SLOTS OPEN</span>
+</div>
+<h1 class="font-display-2xl text-display-lg-mobile md:text-display-2xl mb-10 text-white uppercase italic">
+                Websites that <span class="text-primary not-italic">Convert.</span><br>
+<span class="text-white/70">Not just exist.</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-16 max-w-2xl mx-auto reveal-on-scroll uppercase tracking-wide">
+                We build cinematic, high-performance machines for brands that refuse to play it safe. Pure obsidian, pure conversion.
+            </p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center reveal-on-scroll">
+<button class="primary-btn px-12 py-6 text-xl">START PROJECT</button>
+<button class="outline-btn px-12 py-6 text-xl">SELECTED WORK</button>
+</div>
+<!-- Stats -->
+<div class="grid grid-cols-3 gap-8 mt-32 max-w-4xl mx-auto reveal-on-scroll border-t border-primary/20 pt-16">
+<div class="flex flex-col">
+<span class="font-display-lg text-6xl md:text-7xl text-primary font-black italic">50+</span>
+<span class="text-label-caps text-white/70 mt-4 uppercase">Kills</span>
+</div>
+<div class="flex flex-col">
+<span class="font-display-lg text-6xl md:text-7xl text-primary font-black italic">100%</span>
+<span class="text-label-caps text-white/70 mt-4 uppercase">Dominance</span>
+</div>
+<div class="flex flex-col">
+<span class="font-display-lg text-6xl md:text-7xl text-primary font-black italic">10x</span>
+<span class="text-label-caps text-white/70 mt-4 uppercase">Growth</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Luxury Edition Separator -->
+<section class="relative h-[50vh] overflow-hidden border-b border-primary/10">
+<img alt="Dark Architecture" class="w-full h-full object-cover opacity-30 grayscale contrast-150" loading="lazy" src="https://lh3.googleusercontent.com/aida/AP1WRLtLtN8tmVVf2Iwkn4P2ouy7vtJ_WSreoC8nnBnRvQ0tGV9TyFA3-P6VvIr29wPNbkYIAmILiIBcBOTKgb29m_qTpbXW3XZx1pRuhCcwH7giwnHeMmhOhdlxS2XICD6ZwOdji96vRYdQ-DzsLRB_zdQg-PIQdaYLCge9T_RnMrCdcqx0U8pBCEGUdQJDuo92oh2JwhA7jZJYMEaPeWP3kIExii0DIB0eERRWo22Cv7P1NGno93oIQBh15w">
+<div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-black"></div>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="red-line opacity-30"></div>
+</div>
+</section>
+<!-- Portfolio Section -->
+<section class="py-section-gap px-gutter max-w-container-max mx-auto" id="portfolio">
+<div class="text-center mb-24 reveal-on-scroll">
+<h2 class="font-headline-md text-headline-md text-white mb-6 uppercase italic"><span class="text-primary">NO BLENDING IN.</span> ONLY STANDING OUT.</h2>
+<div class="w-24 h-1 bg-primary mx-auto mb-10"></div>
+<p class="text-on-surface-variant max-w-2xl mx-auto text-lg uppercase tracking-widest">Selected artifacts of digital warfare.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+<!-- Neelam Hospitals -->
+<div class="group reveal-on-scroll crimson-card">
+<div class="relative aspect-video overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/40 z-10"></div>
+<img alt="Healthcare Dashboard" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 grayscale contrast-125 group-hover:grayscale-0" loading="lazy" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgXgq2ZVCRHxVmQrNSg6pSDUuNOKErd0CSMERFwKLBJtmnYewky3R-yPqWbJtJ3VTDjWneTWv-6JqdZn08okbW32g_M9dnvYgEx_ID4wmQeXwJ7e2N-_cnZe3o7DAYk_PjUnA_mKfwynXwsh_Irpy1hx9bND7MhUdS86lGIJp4-ZLUTUzhjD_F4EHvuQpaOb9_ZTriMyMThttHpaH7TJDjPEF_2H5-zzB8Obo5BHV2d2uxSxorEwL6hZp6z9fZPQ2JW5x-0XSnzos">
+<div class="absolute bottom-8 left-8 z-20">
+<p class="text-label-caps text-primary mb-2 font-black">HEALTHCARE / PREMIUM</p>
+<h4 class="text-4xl font-black text-white italic uppercase">NEELAM HOSPITALS</h4>
+</div>
+</div>
+<div class="p-8">
+<p class="text-on-surface-variant text-base leading-relaxed uppercase text-sm tracking-tight">Booking-ready hospital site that builds patient trust before the first call. 40% more inquiries in 30 days.</p>
+</div>
+</div>
+<!-- AI Tech -->
+<div class="group reveal-on-scroll crimson-card" style="transition-delay: 200ms;">
+<div class="relative aspect-video overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/40 z-10"></div>
+<img alt="AI Tech Page" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 grayscale contrast-125 group-hover:grayscale-0" loading="lazy" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUDhi2cd2LW3TcPAh3dQXx1rUWT8mTRTt7F6fCt4Rq_hAGInGrmtTo1BzNU82i8ZEslcRlbsldswD6E2E6Q_yxv6wTsl7QDv1YHM-5a_Rsmk7uWxR14ezm8IaiWxb6NKh4VZPvQnSMRYlnYuXJvT1W9ZQWpzLgLaQ3yN2aerhc5YSgDk7WI05bNsKONhz661-C2RpTLGHUN1sNiWOsO9iR8ikbZyXMcB2A0BEKJr1xobdrPpf_R24hih4fpivZRxbpRv1eyqbsQjk">
+<div class="absolute bottom-8 left-8 z-20">
+<p class="text-label-caps text-primary mb-2 font-black">IT SERVICES / STANDARD</p>
+<h4 class="text-4xl font-black text-white italic uppercase">AI TECH</h4>
+</div>
+</div>
+<div class="p-8">
+<p class="text-on-surface-variant text-base leading-relaxed uppercase text-sm tracking-tight">Sleek digital storefront that turns scrollers into service requests. Instant WhatsApp + CTA on every page.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Services Section -->
+<section class="py-section-gap bg-black border-y border-primary/10" id="services">
+<div class="px-gutter max-w-container-max mx-auto">
+<div class="text-center mb-24 reveal-on-scroll">
+<h2 class="font-headline-md text-headline-md text-white mb-6 uppercase italic">SIX <span class="text-primary">LETHAL</span> SUPERPOWERS.</h2>
+<p class="text-on-surface-variant max-w-2xl mx-auto text-lg uppercase tracking-widest">Engineered for absolute conversion.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-primary/20">
+<!-- Service Cards -->
+<div class="bg-black p-12 group reveal-on-scroll hover:bg-primary/5 transition-colors">
+<div class="w-16 h-16 border border-primary flex items-center justify-center mb-10 group-hover:bg-primary transition-all">
+<span class="material-symbols-outlined text-primary group-hover:text-black text-4xl">draw</span>
+</div>
+<h3 class="font-black text-2xl mb-6 uppercase italic text-white">Custom Design</h3>
+<p class="text-on-surface-variant leading-relaxed text-sm uppercase">Cinematic, brand-first sites designed pixel-by-pixel — never templated.</p>
+</div>
+<div class="bg-black p-12 group reveal-on-scroll hover:bg-primary/5 transition-colors" style="transition-delay: 100ms;">
+<div class="w-16 h-16 border border-primary flex items-center justify-center mb-10 group-hover:bg-primary transition-all">
+<span class="material-symbols-outlined text-primary group-hover:text-black text-4xl">shopping_bag</span>
+</div>
+<h3 class="font-black text-2xl mb-6 uppercase italic text-white">eCommerce</h3>
+<p class="text-on-surface-variant leading-relaxed text-sm uppercase">Shopify stores engineered for AOV and conversion optimization.</p>
+</div>
+<div class="bg-black p-12 group reveal-on-scroll hover:bg-primary/5 transition-colors" style="transition-delay: 200ms;">
+<div class="w-16 h-16 border border-primary flex items-center justify-center mb-10 group-hover:bg-primary transition-all">
+<span class="material-symbols-outlined text-primary group-hover:text-black text-4xl">search</span>
+</div>
+<h3 class="font-black text-2xl mb-6 uppercase italic text-white">SEO War</h3>
+<p class="text-on-surface-variant leading-relaxed text-sm uppercase">Technical SEO and content architecture baked in from day one.</p>
+</div>
+<div class="bg-black p-12 group reveal-on-scroll hover:bg-primary/5 transition-colors">
+<div class="w-16 h-16 border border-primary flex items-center justify-center mb-10 group-hover:bg-primary transition-all">
+<span class="material-symbols-outlined text-primary group-hover:text-black text-4xl">bolt</span>
+</div>
+<h3 class="font-black text-2xl mb-6 uppercase italic text-white">Performance</h3>
+<p class="text-on-surface-variant leading-relaxed text-sm uppercase">Sub-1.5s LCP, 95+ Lighthouse scores, edge-rendered for speed.</p>
+</div>
+<div class="bg-black p-12 group reveal-on-scroll hover:bg-primary/5 transition-colors" style="transition-delay: 100ms;">
+<div class="w-16 h-16 border border-primary flex items-center justify-center mb-10 group-hover:bg-primary transition-all">
+<span class="material-symbols-outlined text-primary group-hover:text-black text-4xl">ink_pen</span>
+</div>
+<h3 class="font-black text-2xl mb-6 uppercase italic text-white">Brand &amp; Copy</h3>
+<p class="text-on-surface-variant leading-relaxed text-sm uppercase">Positioning and conversion copy that actually speaks to users.</p>
+</div>
+<div class="bg-black p-12 group reveal-on-scroll hover:bg-primary/5 transition-colors" style="transition-delay: 200ms;">
+<div class="w-16 h-16 border border-primary flex items-center justify-center mb-10 group-hover:bg-primary transition-all">
+<span class="material-symbols-outlined text-primary group-hover:text-black text-4xl">trending_up</span>
+</div>
+<h3 class="font-black text-2xl mb-6 uppercase italic text-white">Growth Care</h3>
+<p class="text-on-surface-variant leading-relaxed text-sm uppercase">Monthly retainers for updates, A/B tests, and data experiments.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Pricing Section -->
+<section class="py-section-gap px-gutter max-w-container-max mx-auto" id="pricing">
+<div class="text-center mb-24 reveal-on-scroll">
+<h2 class="font-headline-md text-headline-md text-white mb-6 uppercase italic">HONEST <span class="text-primary">PRICING.</span></h2>
+<p class="text-on-surface-variant max-w-2xl mx-auto text-lg uppercase tracking-widest">Ship in weeks — not quarters.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-primary/20 border border-primary/20">
+<!-- Essentials -->
+<div class="bg-black p-12 flex flex-col reveal-on-scroll">
+<h3 class="text-3xl font-black mb-2 uppercase italic text-white">ESSENTIALS</h3>
+<p class="text-primary text-xs font-bold tracking-[0.2em] mb-10 uppercase">LAUNCH FAST</p>
+<div class="text-5xl font-black text-white mb-12 italic">₹7,999</div>
+<ul class="space-y-6 mb-16 flex-grow" role="list">
+<li class="flex items-center gap-4 text-xs font-bold text-white uppercase"><span class="w-1.5 h-1.5 bg-primary"></span> Up to 5 pages</li>
+<li class="flex items-center gap-4 text-xs font-bold text-white uppercase"><span class="w-1.5 h-1.5 bg-primary"></span> Mobile-first</li>
+<li class="flex items-center gap-4 text-xs font-bold text-white uppercase"><span class="w-1.5 h-1.5 bg-primary"></span> Basic SEO</li>
+<li class="flex items-center gap-4 text-xs font-bold text-white uppercase"><span class="w-1.5 h-1.5 bg-primary"></span> WhatsApp Integration</li>
+</ul>
+<button class="outline-btn w-full py-5 text-sm font-black">SELECT PLAN</button>
+</div>
+<!-- Standard -->
+<div class="bg-black p-12 flex flex-col border-x border-primary/40 relative reveal-on-scroll shadow-[0_0_40px_rgba(255,0,0,0.1)]">
+<div class="absolute top-0 left-0 w-full h-1 bg-primary"></div>
+<h3 class="text-3xl font-black mb-2 uppercase italic text-white">STANDARD</h3>
+<p class="text-primary text-xs font-bold tracking-[0.2em] mb-10 uppercase">MOST WANTED</p>
+<div class="text-5xl font-black text-white mb-12 italic">₹14,999</div>
+<ul class="space-y-6 mb-16 flex-grow" role="list">
+<li class="flex items-center gap-4 text-xs font-bold text-white uppercase"><span class="w-1.5 h-1.5 bg-primary"></span> Up to 10 pages</li>
+<li class="flex items-center gap-4 text-xs font-bold text-white uppercase"><span class="w-1.5 h-1.5 bg-primary"></span> Custom Animations</li>
+<li class="flex items-center gap-4 text-xs font-bold text-white uppercase"><span class="w-1.5 h-1.5 bg-primary"></span> CMS Integration</li>
+<li class="flex items-center gap-4 text-xs font-bold text-white uppercase"><span class="w-1.5 h-1.5 bg-primary"></span> Lead Funnel</li>
+</ul>
+<button class="primary-btn w-full py-5 text-sm font-black">SELECT PLAN</button>
+</div>
+<!-- Premium -->
+<div class="bg-black p-12 flex flex-col reveal-on-scroll">
+<h3 class="text-3xl font-black mb-2 uppercase italic text-white">PREMIUM</h3>
+<p class="text-primary text-xs font-bold tracking-[0.2em] mb-10 uppercase">AGENCY GRADE</p>
+<div class="text-5xl font-black text-white mb-12 italic">₹19,999</div>
+<ul class="space-y-6 mb-16 flex-grow" role="list">
+<li class="flex items-center gap-4 text-xs font-bold text-white uppercase"><span class="w-1.5 h-1.5 bg-primary"></span> Unlimited Pages</li>
+<li class="flex items-center gap-4 text-xs font-bold text-white uppercase"><span class="w-1.5 h-1.5 bg-primary"></span> 3D / Cinematic UI</li>
+<li class="flex items-center gap-4 text-xs font-bold text-white uppercase"><span class="w-1.5 h-1.5 bg-primary"></span> eCom / Booking</li>
+<li class="flex items-center gap-4 text-xs font-bold text-white uppercase"><span class="w-1.5 h-1.5 bg-primary"></span> 90-day Care Plan</li>
+</ul>
+<button class="outline-btn w-full py-5 text-sm font-black">SELECT PLAN</button>
+</div>
+</div>
+</section>
+<!-- Why Me Section -->
+<section class="py-section-gap px-gutter max-w-container-max mx-auto border-t border-primary/10" id="why-me">
+<div class="grid lg:grid-cols-3 gap-24">
+<div class="lg:col-span-1 reveal-on-scroll">
+<h2 class="font-headline-md text-headline-md text-white mb-10 uppercase italic leading-[0.9]">ONE OBSESSED <span class="text-primary">DESIGNER.</span></h2>
+<p class="text-on-surface-variant text-lg mb-12 uppercase tracking-wide">The same world-class standard, every single time. Direct access, zero friction.</p>
+<button class="primary-btn px-12 py-6 text-xl">LET'S TALK</button>
+</div>
+<div class="lg:col-span-2 grid sm:grid-cols-2 gap-px bg-primary/20">
+<!-- Point Cards -->
+<div class="bg-black p-12 reveal-on-scroll">
+<div class="w-14 h-14 border border-primary flex items-center justify-center mb-8">
+<span class="material-symbols-outlined text-primary">schedule</span>
+</div>
+<h4 class="text-2xl font-black mb-4 uppercase italic text-white">2-4 Week Ship</h4>
+<p class="text-on-surface-variant text-sm uppercase tracking-tight">Ruthless focus, fast launch without quality compromise.</p>
+</div>
+<div class="bg-black p-12 reveal-on-scroll">
+<div class="w-14 h-14 border border-primary flex items-center justify-center mb-8">
+<span class="material-symbols-outlined text-primary">analytics</span>
+</div>
+<h4 class="text-2xl font-black mb-4 uppercase italic text-white">Conversion-First</h4>
+<p class="text-on-surface-variant text-sm uppercase tracking-tight">Every pixel earns its place. Designed specifically to move metrics.</p>
+</div>
+<div class="bg-black p-12 reveal-on-scroll">
+<div class="w-14 h-14 border border-primary flex items-center justify-center mb-8">
+<span class="material-symbols-outlined text-primary">person</span>
+</div>
+<h4 class="text-2xl font-black mb-4 uppercase italic text-white">Direct to me</h4>
+<p class="text-on-surface-variant text-sm uppercase tracking-tight">No account managers. You message me. I design. I ship.</p>
+</div>
+<div class="bg-black p-12 reveal-on-scroll">
+<div class="w-14 h-14 border border-primary flex items-center justify-center mb-8">
+<span class="material-symbols-outlined text-primary">verified_user</span>
+</div>
+<h4 class="text-2xl font-black mb-4 uppercase italic text-white">30-day Win</h4>
+<p class="text-on-surface-variant text-sm uppercase tracking-tight">If you don't love it, I keep working until you do. Zero risk.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonials -->
+<section class="py-section-gap bg-primary/5 border-y border-primary/20 overflow-hidden">
+<div class="px-gutter max-w-container-max mx-auto mb-20 reveal-on-scroll">
+<div class="flex flex-col items-center">
+<div aria-label="5 star rating" class="flex gap-2 text-primary mb-8">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-white text-center uppercase italic">TRUSTED BY <span class="text-primary">LEADERS</span></h2>
+</div>
+</div>
+<div class="flex gap-8 animate-scroll whitespace-nowrap px-gutter">
+<div class="flex gap-8 shrink-0">
+<div class="w-[500px] crimson-card p-12 whitespace-normal">
+<p class="font-body-lg text-white mb-10 italic leading-relaxed uppercase text-sm tracking-wide">"Growth Rocks transformed our outdated platform into a high-converting machine. The AI integration alone saved us 20 hours a week."</p>
+<div class="flex items-center gap-5">
+<div class="w-14 h-14 bg-primary flex items-center justify-center font-black text-black">JV</div>
+<div>
+<p class="font-black text-lg uppercase italic text-white">Julian Vane</p>
+<p class="text-xs text-primary font-bold uppercase tracking-widest">CEO, TechFlow Inc.</p>
+</div>
+</div>
+</div>
+<div class="w-[500px] crimson-card p-12 whitespace-normal">
+<p class="font-body-lg text-white mb-10 italic leading-relaxed uppercase text-sm tracking-wide">"The aesthetic precision and technical execution were flawless. It's rare to find a partner who understands design and business so deeply."</p>
+<div class="flex items-center gap-5">
+<div class="w-14 h-14 bg-primary flex items-center justify-center font-black text-black">ER</div>
+<div>
+<p class="font-black text-lg uppercase italic text-white">Elena Rodriguez</p>
+<p class="text-xs text-primary font-bold uppercase tracking-widest">Founder, PureHealth</p>
+</div>
+</div>
+</div>
+<!-- Loop -->
+<div class="w-[500px] crimson-card p-12 whitespace-normal">
+<p class="font-body-lg text-white mb-10 italic leading-relaxed uppercase text-sm tracking-wide">"Growth Rocks transformed our outdated platform into a high-converting machine. The AI integration alone saved us 20 hours a week."</p>
+<div class="flex items-center gap-5">
+<div class="w-14 h-14 bg-primary flex items-center justify-center font-black text-black">JV</div>
+<div>
+<p class="font-black text-lg uppercase italic text-white">Julian Vane</p>
+<p class="text-xs text-primary font-bold uppercase tracking-widest">CEO, TechFlow Inc.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact Section -->
+<section class="py-section-gap px-gutter max-w-container-max mx-auto" id="contact">
+<div class="crimson-card p-10 md:p-24 relative overflow-hidden reveal-on-scroll border-2 border-primary/30">
+<div class="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/10 blur-[160px] -translate-y-1/2 translate-x-1/2"></div>
+<div class="grid lg:grid-cols-2 gap-24 relative z-10">
+<div>
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg text-white mb-12 uppercase italic leading-[0.85]">READY TO <span class="text-primary">BUILD?</span></h2>
+<p class="text-on-surface-variant text-body-lg mb-16 uppercase tracking-wider leading-relaxed">Drop your details. I'll reply on WhatsApp within 4 hours — no forms, no gatekeepers, just growth.</p>
+<div class="space-y-10">
+<div class="flex items-center gap-6">
+<div class="w-12 h-12 border border-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-2xl">location_on</span>
+</div>
+<span class="text-xl uppercase font-bold text-white italic">Karnataka, India</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="w-12 h-12 border border-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-2xl">bolt</span>
+</div>
+<span class="text-xl uppercase font-bold text-white italic">Response: &lt; 4 Hours</span>
+</div>
+</div>
+</div>
+<form action="#" class="space-y-8" method="POST" onsubmit="event.preventDefault(); alert('Redirecting to WhatsApp...');">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+<div class="space-y-3">
+<label class="text-[10px] uppercase tracking-[0.3em] font-black text-primary" for="name">NAME</label>
+<input class="bg-black border border-primary/30 focus:border-primary focus:ring-0 px-6 py-5 outline-none w-full transition-all text-white placeholder:text-white/20" id="name" placeholder="YOUR NAME" required="" type="text">
+</div>
+<div class="space-y-3">
+<label class="text-[10px] uppercase tracking-[0.3em] font-black text-primary" for="phone">PHONE</label>
+<input class="bg-black border border-primary/30 focus:border-primary focus:ring-0 px-6 py-5 outline-none w-full transition-all text-white placeholder:text-white/20" id="phone" placeholder="WHATSAPP #" required="" type="tel">
+</div>
+</div>
+<div class="space-y-3">
+<label class="text-[10px] uppercase tracking-[0.3em] font-black text-primary" for="message">PROJECT DETAILS</label>
+<textarea class="bg-black border border-primary/30 focus:border-primary focus:ring-0 px-6 py-6 outline-none w-full resize-none transition-all text-white placeholder:text-white/20" id="message" placeholder="WHAT ARE WE BUILDING?" required="" rows="5"></textarea>
+</div>
+<button class="primary-btn w-full py-8 text-2xl font-black italic flex items-center justify-center gap-4 group" type="submit">
+<span class="material-symbols-outlined text-3xl transition-transform group-hover:translate-x-2">send</span> SEND VIA WHATSAPP
+                    </button>
+</form>
+</div>
+</div>
+</section>
+</main>
+<footer class="bg-black py-20 border-t border-primary/20">
+<div class="px-gutter max-w-container-max mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-16">
+<div>
+<img alt="Growth Rocks Logo" class="h-16 w-auto object-contain mb-8" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDX64nhhm57L4EoO8fFMXdtaxNd8o9MsXlykJxfG-TgIboaCAeGqI7kxnfZOqcO3lCQYRafHZCcTzvt4L-4A28vogWbcamLdsX5O25FMoUY_9akxlzNOAKtWJ6bbkTwwj_g7df8Odma0BrZHXM-3u_bnY3v2Ca5Xg4JINACuAlgGYv29BwyguEWXeHaZ_T4z7POjSoN5PenoEE61ibucIENklzWVU3MWSb3rgEi95f7wq8AC2u49KcT2mrThjDTE2vUbFHfjMDFo2s">
+<p class="text-on-surface-variant text-xs uppercase tracking-[0.2em] max-w-xs leading-loose">
+                    Cinematic, conversion-obsessed sites for brands that refuse to look ordinary.
+                </p>
+</div>
+<div class="flex flex-col md:items-end gap-8">
+<div class="flex gap-10 text-xs font-black uppercase tracking-[0.3em]">
+<a class="nav-link" href="#about">About</a>
+<a class="nav-link" href="#services">Services</a>
+<a class="nav-link" href="#portfolio">Portfolio</a>
+<a class="nav-link" href="#pricing">Pricing</a>
+</div>
+<div class="text-[#ff6b6b] text-[10px] md:text-right uppercase tracking-[0.4em] font-black">
+                    Built by Zunain · Karnataka, India<br>
+                    © 2026 Growth Rocks. Absolute Dominance.
+                </div>
+</div>
+</div>
+</div>
+</footer>
+<script>
+    // WebGL Shader Logic (Edgy Pulse/Noise)
+    (function() {
+        const canvas = document.getElementById('shader-canvas');
+        if (!canvas) return;
+        const gl = canvas.getContext('webgl');
+        if (!gl) return;
+
+        function syncSize() {
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = canvas.parentElement.clientWidth * dpr;
+            canvas.height = canvas.parentElement.clientHeight * dpr;
+            gl.viewport(0, 0, canvas.width, canvas.height);
+        }
+
+        const vsSource = `
+            attribute vec2 a_position;
+            void main() { gl_Position = vec4(a_position, 0.0, 1.0); }
+        `;
+
+        const fsSource = `
+            precision highp float;
+            uniform float u_time;
+            uniform vec2 u_res;
+            float noise(vec2 p) {
+                return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
+            }
+            void main() {
+                vec2 uv = gl_FragCoord.xy / u_res;
+                float n = noise(uv + u_time * 0.1);
+                float pulse = sin(u_time * 1.5) * 0.5 + 0.5;
+                vec3 col = vec3(0.0);
+                float dist = distance(uv, vec2(0.5));
+                float glow = smoothstep(0.5, 0.0, dist);
+                col += vec3(0.1, 0.0, 0.0) * glow * pulse; // Deep red pulse
+                col += vec3(n * 0.05); // Static noise
+                gl_FragColor = vec4(col, 1.0);
+            }
+        `;
+
+        const program = gl.createProgram();
+        const createS = (t, s) => {
+            const sh = gl.createShader(t);
+            gl.shaderSource(sh, s);
+            gl.compileShader(sh);
+            return sh;
+        };
+        gl.attachShader(program, createS(gl.VERTEX_SHADER, vsSource));
+        gl.attachShader(program, createS(gl.FRAGMENT_SHADER, fsSource));
+        gl.linkProgram(program);
+        gl.useProgram(program);
+
+        const posBuffer = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, posBuffer);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, -1,1, 1,-1, 1,1]), gl.STATIC_DRAW);
+        const posLoc = gl.getAttribLocation(program, 'a_position');
+        gl.enableVertexAttribArray(posLoc);
+        gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+        const uTime = gl.getUniformLocation(program, 'u_time');
+        const uRes = gl.getUniformLocation(program, 'u_res');
+
+        window.addEventListener('resize', syncSize);
+        syncSize();
+
+        function render(t) {
+            gl.uniform1f(uTime, t * 0.001);
+            gl.uniform2f(uRes, canvas.width, canvas.height);
+            gl.drawArrays(gl.TRIANGLES, 0, 6);
+            requestAnimationFrame(render);
+        }
+        requestAnimationFrame(render);
+    })();
+
+    // Cursor & Spotlight
+    const cursor = document.getElementById('cursor');
+    const spotlight = document.getElementById('spotlight');
+    let mx = 0, my = 0, cx = 0, cy = 0;
+
+    document.addEventListener('mousemove', (e) => {
+        mx = e.clientX;
+        my = e.clientY;
+        if(spotlight) spotlight.style.transform = `translate3d(${mx}px, ${my}px, 0) translate(-50%, -50%)`;
+    });
+
+    function anim() {
+        cx += (mx - cx) * 0.2;
+        cy += (my - cy) * 0.2;
+        if(cursor) {
+            cursor.style.left = cx + 'px';
+            cursor.style.top = cy + 'px';
+        }
+        requestAnimationFrame(anim);
+    }
+    anim();
+
+    const interactives = document.querySelectorAll('button, a, .crimson-card, input, textarea');
+    interactives.forEach(el => {
+        el.addEventListener('mouseenter', () => {
+            cursor.style.transform = 'translate(-50%, -50%) scale(4)';
+            cursor.style.background = 'transparent';
+            cursor.style.border = '1px solid #FF0000';
+        });
+        el.addEventListener('mouseleave', () => {
+            cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+            cursor.style.background = '#FF0000';
+            cursor.style.border = 'none';
+        });
+    });
+
+    // Intersection Observer
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
+</script>
+</body></html>

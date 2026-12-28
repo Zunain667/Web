@@ -1,0 +1,363 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>GROWTH ROCKS | Project Onboarding</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wght@700;800;900&amp;family=Hanken+Grotesk:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "on-surface-variant": "#ebbbb4",
+                "on-primary": "#690100",
+                "on-primary-fixed": "#410000",
+                "surface-container-low": "#1b1b1b",
+                "on-primary-container": "#5c0000",
+                "surface-bright": "#393939",
+                "surface-variant": "#353535",
+                "tertiary-container": "#488fff",
+                "secondary-fixed-dim": "#c6c6c7",
+                "on-secondary-container": "#b4b5b5",
+                "on-secondary-fixed": "#1a1c1c",
+                "surface-container-highest": "#353535",
+                "on-secondary": "#2f3131",
+                "on-error-container": "#ffdad6",
+                "on-tertiary-fixed": "#001a40",
+                "surface-container-high": "#2a2a2a",
+                "surface": "#131313",
+                "primary-fixed-dim": "#ffb4a8",
+                "error": "#ffb4ab",
+                "secondary": "#c6c6c7",
+                "error-container": "#93000a",
+                "on-primary-fixed-variant": "#930100",
+                "tertiary-fixed": "#d7e2ff",
+                "on-surface": "#e2e2e2",
+                "on-background": "#e2e2e2",
+                "primary-container": "#ff5540",
+                "on-tertiary-container": "#00285b",
+                "inverse-on-surface": "#303030",
+                "tertiary": "#acc7ff",
+                "surface-tint": "#ffb4a8",
+                "primary-fixed": "#ffdad4",
+                "surface-dim": "#131313",
+                "surface-container-lowest": "#0e0e0e",
+                "primary": "#ffb4a8",
+                "on-secondary-fixed-variant": "#454747",
+                "on-error": "#690005",
+                "background": "#131313",
+                "inverse-primary": "#c00100",
+                "on-tertiary": "#002f67",
+                "secondary-container": "#454747",
+                "inverse-surface": "#e2e2e2",
+                "secondary-fixed": "#e2e2e2",
+                "on-tertiary-fixed-variant": "#004491",
+                "outline": "#b18780",
+                "surface-container": "#1f1f1f",
+                "tertiary-fixed-dim": "#acc7ff",
+                "outline-variant": "#603e39"
+            },
+            "borderRadius": {
+                "DEFAULT": "0px",
+                "lg": "0px",
+                "xl": "0px",
+                "full": "9999px"
+            },
+            "spacing": {
+                "margin": "40px",
+                "sm": "8px",
+                "xs": "4px",
+                "lg": "32px",
+                "xl": "64px",
+                "xxl": "128px",
+                "gutter": "24px",
+                "md": "16px",
+                "base": "4px"
+            },
+            "fontFamily": {
+                "display-lg": ["Anybody"],
+                "label-lg": ["JetBrains Mono"],
+                "headline-sm": ["Anybody"],
+                "headline-md": ["Anybody"],
+                "headline-lg": ["Anybody"],
+                "body-md": ["Hanken Grotesk"],
+                "body-lg": ["Hanken Grotesk"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body {
+            background-color: #000000;
+            color: #e2e2e2;
+            overflow-x: hidden;
+        }
+        .glow-red {
+            box-shadow: 4px 4px 0px #FF0000;
+        }
+        .glow-red:active {
+            transform: scale(0.95);
+            box-shadow: 2px 2px 0px #FF0000;
+        }
+        .glass-panel {
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid #333333;
+        }
+        .tribal-divider {
+            height: 60px;
+            background-image: url("data:image/svg+xml,%3Csvg width='1000' height='60' viewBox='0 0 1000 60' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 30C100 10 200 50 300 30C400 10 500 50 600 30C700 10 800 50 900 30C1000 10 1100 50 1200 30' stroke='%23FF0000' stroke-width='2'/%3E%3Cpath d='M500 0L510 30L500 60L490 30L500 0Z' fill='%23FF0000'/%3E%3Cpath d='M0 35C100 15 200 55 300 35C400 15 500 55 600 35' stroke='%23FF0000' stroke-opacity='0.3' stroke-width='1'/%3E%3C/svg%3E");
+            background-repeat: repeat-x;
+            background-position: center;
+        }
+    </style>
+</head>
+<body class="font-body-md">
+<!-- TopNavBar -->
+<nav class="fixed top-0 left-0 w-full z-50 bg-surface border-b border-outline-variant flex justify-between items-center px-margin py-sm">
+<div class="font-display-lg text-headline-md font-black text-primary tracking-tighter uppercase">
+            GROWTH ROCKS
+        </div>
+<div class="hidden md:flex gap-xl">
+<a class="text-on-surface-variant font-label-lg uppercase hover:text-primary transition-colors" href="#">PROJECTS</a>
+<a class="text-on-surface-variant font-label-lg uppercase hover:text-primary transition-colors" href="#">STUDIO</a>
+<a class="text-on-surface-variant font-label-lg uppercase hover:text-primary transition-colors" href="#">JOURNAL</a>
+</div>
+<button class="bg-primary-container text-on-primary-fixed font-label-lg px-lg py-sm font-bold uppercase hover:bg-white transition-all glow-red">
+            START A PROJECT
+        </button>
+</nav>
+<main class="relative pt-24 min-h-screen">
+<!-- Hero Background Section -->
+<section class="relative w-full h-[614px] flex items-center justify-center overflow-hidden">
+<!-- STITCH_THREEJS_START:ANIMATION_34 class="absolute inset-0 w-full h-full opacity-60" -->
+<div class="absolute inset-0 w-full h-full opacity-60" style="display:block;">
+<script src="https://ajax.googleapis.com/ajax/libs/threejs/r125/three.min.js"></script>
+<div id="threejs-container-ANIMATION_34" style="width:100%;height:100%"></div>
+<script>
+(function() {
+  const container = document.getElementById('threejs-container-ANIMATION_34');
+  const devicePixelRatio = window.devicePixelRatio || 1;
+  const width = container.clientWidth || window.innerWidth;
+const height = container.clientHeight || window.innerHeight;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000);
+const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+
+renderer.setSize(width, height);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+container.appendChild(renderer.domElement);
+
+// Geometry - Floating Crystal-like Gem to represent 'Growth' and 'Premium'
+const geometry = new THREE.IcosahedronGeometry(2, 0);
+const material = new THREE.MeshPhongMaterial({
+    color: 0xffffff,
+    wireframe: true,
+    transparent: true,
+    opacity: 0.3
+});
+
+const core = new THREE.Mesh(
+    new THREE.IcosahedronGeometry(1.5, 1),
+    new THREE.MeshStandardMaterial({ 
+        color: 0xffffff, 
+        metalness: 0.8, 
+        roughness: 0.2,
+        emissive: 0x444444
+    })
+);
+
+const crystal = new THREE.Group();
+crystal.add(new THREE.Mesh(geometry, material));
+crystal.add(core);
+scene.add(crystal);
+
+const light = new THREE.DirectionalLight(0xffffff, 1);
+light.position.set(5, 5, 5);
+scene.add(light);
+scene.add(new THREE.AmbientLight(0xffffff, 0.5));
+
+camera.position.z = 8;
+
+const animate = () => {
+    requestAnimationFrame(animate);
+    crystal.rotation.y += 0.005;
+    crystal.rotation.x += 0.002;
+    renderer.render(scene, camera);
+};
+
+window.addEventListener('resize', () => {
+    const w = container.clientWidth || window.innerWidth;
+    const h = container.clientHeight || window.innerHeight;
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h);
+});
+
+animate();
+})();
+</script>
+</div>
+<!-- STITCH_THREEJS_END:ANIMATION_34 -->
+<div class="relative z-10 text-center px-margin max-w-4xl">
+<div class="inline-block border border-primary px-md py-xs mb-md">
+<span class="font-label-lg text-primary uppercase tracking-widest flex items-center gap-2">
+<span class="w-2 h-2 bg-primary animate-pulse rounded-full"></span>
+                        Recruiting for Q3. Only 2 slots remaining.
+                    </span>
+</div>
+<h1 class="font-display-lg text-display-lg md:text-display-lg text-white uppercase italic tracking-tighter leading-none mb-sm">
+                    READY TO <span class="text-primary">SCALE?</span>
+</h1>
+<p class="font-body-lg text-on-surface-variant max-w-xl mx-auto">
+                    We don't do standard. We do unapologetic growth for brands that aren't afraid to break the mold. Apply to enter the forge.
+                </p>
+</div>
+</section>
+<!-- Tribal Section Break -->
+<div class="tribal-divider w-full mb-xl"></div>
+<!-- Multi-Step Inquiry Form Section -->
+<section class="px-margin pb-xxl grid grid-cols-12 gap-gutter max-w-7xl mx-auto">
+<!-- Left: Strategic Context -->
+<div class="col-span-12 lg:col-span-4 space-y-xl">
+<div class="glass-panel p-lg">
+<h3 class="font-display-lg text-headline-sm text-primary uppercase mb-md">The Process</h3>
+<ul class="space-y-md font-label-lg text-on-surface-variant">
+<li class="flex items-start gap-md">
+<span class="text-primary font-black">01</span>
+<span>SUBMIT YOUR APPLICATION FOR Q3 REVIEW</span>
+</li>
+<li class="flex items-start gap-md">
+<span class="text-primary font-black">02</span>
+<span>CINEMATIC STRATEGY WORKSHOP</span>
+</li>
+<li class="flex items-start gap-md">
+<span class="text-primary font-black">03</span>
+<span>FORGING YOUR GROWTH ENGINE</span>
+</li>
+</ul>
+</div>
+<div class="border-l-4 border-primary p-lg bg-surface-container-low">
+<p class="font-label-lg text-on-surface leading-relaxed italic">
+                        "They don't just build sites; they build movements. If you're looking for safe, look elsewhere."
+                    </p>
+<span class="block mt-md font-label-lg text-primary">— VENTURE CAPITAL INSIDER</span>
+</div>
+</div>
+<!-- Right: Application Form -->
+<div class="col-span-12 lg:col-span-8">
+<form class="glass-panel p-xl space-y-xxl" id="onboardingForm">
+<!-- Step 1: Project Details -->
+<div class="space-y-lg">
+<div class="flex items-center gap-md">
+<span class="font-display-lg text-headline-md text-primary">/01</span>
+<h2 class="font-display-lg text-headline-md text-white uppercase">Project Details</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-xl">
+<div class="space-y-xs">
+<label class="font-label-lg text-on-surface-variant uppercase">Full Name</label>
+<input class="w-full bg-transparent border-b-2 border-outline-variant focus:border-primary text-white font-label-lg py-sm outline-none transition-all placeholder:opacity-30" placeholder="John 'The Rock' Doe" type="text">
+</div>
+<div class="space-y-xs">
+<label class="font-label-lg text-on-surface-variant uppercase">Brand / Agency</label>
+<input class="w-full bg-transparent border-b-2 border-outline-variant focus:border-primary text-white font-label-lg py-sm outline-none transition-all placeholder:opacity-30" placeholder="Growth Overlord Inc." type="text">
+</div>
+</div>
+<div class="space-y-xs">
+<label class="font-label-lg text-on-surface-variant uppercase">Mission Objective</label>
+<textarea class="w-full bg-transparent border-b-2 border-outline-variant focus:border-primary text-white font-label-lg py-sm outline-none transition-all placeholder:opacity-30 resize-none" placeholder="Describe your vision for world dominance..." rows="3"></textarea>
+</div>
+</div>
+<!-- Step 2: Budget Range -->
+<div class="space-y-lg">
+<div class="flex items-center gap-md">
+<span class="font-display-lg text-headline-md text-primary">/02</span>
+<h2 class="font-display-lg text-headline-md text-white uppercase">Budget Range</h2>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-md">
+<button class="budget-option border border-outline-variant p-md font-label-lg text-on-surface-variant hover:border-primary hover:text-primary transition-all uppercase text-center" onclick="selectBudget(this)" type="button">$10K - $25K</button>
+<button class="budget-option border border-outline-variant p-md font-label-lg text-on-surface-variant hover:border-primary hover:text-primary transition-all uppercase text-center" onclick="selectBudget(this)" type="button">$25K - $50K</button>
+<button class="budget-option border border-outline-variant p-md font-label-lg text-on-surface-variant hover:border-primary hover:text-primary transition-all uppercase text-center" onclick="selectBudget(this)" type="button">$50K - $100K</button>
+<button class="budget-option border border-outline-variant p-md font-label-lg text-on-surface-variant hover:border-primary hover:text-primary transition-all uppercase text-center" onclick="selectBudget(this)" type="button">$100K+</button>
+</div>
+</div>
+<!-- Step 3: Timeline -->
+<div class="space-y-lg">
+<div class="flex items-center gap-md">
+<span class="font-display-lg text-headline-md text-primary">/03</span>
+<h2 class="font-display-lg text-headline-md text-white uppercase">Timeline</h2>
+</div>
+<div class="flex flex-wrap gap-md">
+<label class="flex items-center gap-md cursor-pointer group">
+<input class="hidden peer" name="timeline" type="radio">
+<span class="w-5 h-5 border-2 border-outline-variant peer-checked:border-primary peer-checked:bg-primary transition-all"></span>
+<span class="font-label-lg text-on-surface-variant group-hover:text-white uppercase transition-all">Immediate Strike (1 Month)</span>
+</label>
+<label class="flex items-center gap-md cursor-pointer group">
+<input class="hidden peer" name="timeline" type="radio">
+<span class="w-5 h-5 border-2 border-outline-variant peer-checked:border-primary peer-checked:bg-primary transition-all"></span>
+<span class="font-label-lg text-on-surface-variant group-hover:text-white uppercase transition-all">Standard Deployment (3 Months)</span>
+</label>
+</div>
+</div>
+<!-- Action -->
+<div class="pt-xl flex flex-col md:flex-row items-center justify-between gap-lg">
+<p class="font-label-lg text-on-surface-variant italic max-w-sm">
+                            By applying, you acknowledge that Growth Rocks is a premium agency and selective in partnerships.
+                        </p>
+<button class="w-full md:w-auto bg-primary text-[#111111] font-display-lg text-headline-sm px-xxl py-md uppercase italic transition-all glow-red" type="submit">
+                            Apply Now
+                        </button>
+</div>
+</form>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface border-t border-outline-variant flex flex-col md:flex-row justify-between items-center w-full px-margin py-xl mt-xxl">
+<div class="font-display-lg text-headline-sm font-black text-primary uppercase mb-lg md:mb-0">
+            GROWTH ROCKS
+        </div>
+<div class="text-center md:text-left mb-lg md:mb-0">
+<p class="font-label-lg text-label-lg uppercase tracking-widest text-on-surface-variant">
+                © 2024 GROWTH ROCKS. UNAPOLOGETIC GROWTH.
+            </p>
+</div>
+<div class="flex gap-xl">
+<a class="text-on-surface-variant font-label-lg uppercase hover:text-on-surface transition-all" href="#">PRIVACY</a>
+<a class="text-on-surface-variant font-label-lg uppercase hover:text-on-surface transition-all" href="#">TERMS</a>
+<a class="text-on-surface-variant font-label-lg uppercase hover:text-on-surface transition-all" href="#">CONTACT</a>
+</div>
+</footer>
+<script>
+        function selectBudget(element) {
+            // Reset all budget options
+            document.querySelectorAll('.budget-option').forEach(opt => {
+                opt.classList.remove('border-primary', 'text-primary', 'glow-red');
+                opt.classList.add('border-outline-variant', 'text-on-surface-variant');
+            });
+            // Highlight selected
+            element.classList.remove('border-outline-variant', 'text-on-surface-variant');
+            element.classList.add('border-primary', 'text-primary', 'glow-red');
+        }
+
+        document.getElementById('onboardingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Application Transmitted. Stand by for contact.');
+        });
+
+        // Add micro-interaction to scroll
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const heroScene = document.querySelector('threejs-scene');
+            if (heroScene) {
+                heroScene.style.transform = `translateY(${scrolled * 0.4}px)`;
+            }
+        });
+    </script>
+</body></html>

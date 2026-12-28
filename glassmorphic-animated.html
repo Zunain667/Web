@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Growth Rocks | Future-Proof Innovation</title>
+<meta content="Ultra-modern, glassmorphic web design for brands building the future. Innovation-focused digital experiences." name="description"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-background": "#e5e2e1",
+                        "background": "#0e0e0e",
+                        "surface": "#141313",
+                        "primary": "#00f2ff",
+                        "secondary": "#a855f7",
+                        "tertiary": "#ffffff",
+                        "outline-variant": "rgba(255, 255, 255, 0.1)",
+                        "surface-container": "rgba(20, 19, 19, 0.6)",
+                        "on-surface-variant": "#c4c7c8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "2xl": "2rem",
+                        "3xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "48px",
+                        "container-max": "1440px",
+                        "stack-md": "24px",
+                        "section-gap": "160px",
+                        "gutter": "32px",
+                        "stack-sm": "8px"
+                    },
+                    "fontFamily": {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "body": ["Space Grotesk", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "display-2xl": ["120px", {"lineHeight": "1.05", "letterSpacing": "-0.05em", "fontWeight": "700"}],
+                        "body-lg": ["20px", {"lineHeight": "1.6", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.2em", "fontWeight": "700"}],
+                        "headline-md": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.03em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                        "display-lg-mobile": ["56px", {"lineHeight": "1.1", "letterSpacing": "-0.03em", "fontWeight": "700"}],
+                        "display-lg": ["80px", {"lineHeight": "1.05", "letterSpacing": "-0.04em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #0e0e0e;
+            color: #e5e2e1;
+            overflow-x: hidden;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        /* Refined Glassmorphism */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 
+                0 4px 6px -1px rgba(0, 0, 0, 0.1), 
+                0 2px 4px -1px rgba(0, 0, 0, 0.06),
+                inset 0 1px 1px rgba(255, 255, 255, 0.05);
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(0, 242, 255, 0.4);
+            transform: translateY(-8px) scale(1.01);
+            box-shadow: 
+                0 20px 40px -12px rgba(0, 0, 0, 0.5),
+                0 0 20px rgba(0, 242, 255, 0.1);
+        }
+
+        .glow-accent {
+            position: absolute;
+            filter: blur(140px);
+            z-index: 0;
+            opacity: 0.2;
+            pointer-events: none;
+        }
+
+        .primary-glow-btn {
+            background: linear-gradient(135deg, #00f2ff 0%, #a855f7 100%);
+            color: white;
+            position: relative;
+            z-index: 1;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.2);
+        }
+
+        .primary-glow-btn:hover {
+            box-shadow: 0 0 40px rgba(168, 85, 247, 0.5);
+            transform: scale(1.05);
+            letter-spacing: 0.05em;
+        }
+
+        /* Entrance Animations */
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: transform, opacity;
+        }
+
+        .reveal-on-scroll.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Staggered utility */
+        .stagger-1 { transition-delay: 100ms; }
+        .stagger-2 { transition-delay: 200ms; }
+        .stagger-3 { transition-delay: 300ms; }
+        .stagger-4 { transition-delay: 400ms; }
+
+        .text-gradient {
+            background: linear-gradient(to right, #ffffff, #00f2ff, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Font Animations */
+        .font-animate {
+            transition: letter-spacing 0.4s cubic-bezier(0.23, 1, 0.32, 1), font-weight 0.4s ease;
+        }
+        
+        .font-animate:hover {
+            letter-spacing: 0.02em;
+        }
+
+        .hero-title span {
+            display: inline-block;
+        }
+
+        #threejs-container-hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        .custom-cursor {
+            width: 12px;
+            height: 12px;
+            background: #00f2ff;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s ease, height 0.3s ease, background 0.3s ease;
+            box-shadow: 0 0 15px rgba(0, 242, 255, 0.8);
+        }
+
+        .nav-link {
+            @apply text-on-surface-variant hover:text-primary transition-all duration-300 font-semibold relative tracking-tight uppercase text-xs cursor-pointer;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: theme('colors.primary');
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .grid-safe {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+            gap: 2rem;
+        }
+
+        .hero-title {
+            letter-spacing: -0.04em;
+            line-height: 0.95;
+        }
+    </style>
+</head>
+<body class="font-body text-body-md bg-background text-on-background antialiased selection:bg-primary/30">
+<div class="custom-cursor" id="cursor"></div>
+<!-- Background Glow Elements -->
+<div class="glow-accent bg-primary w-[600px] h-[600px] top-[-200px] left-[-200px]"></div>
+<div class="glow-accent bg-secondary w-[800px] h-[800px] bottom-[-300px] right-[-300px]"></div>
+<!-- TopNavBar -->
+<nav aria-label="Main navigation" class="fixed top-6 left-1/2 -translate-x-1/2 w-[95%] max-w-container-max z-50 glass-card !rounded-full h-16 flex items-center px-8 border border-white/10" role="navigation">
+<div class="flex justify-between items-center w-full">
+<a aria-label="Growth Rocks Home" class="h-10 flex items-center cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+<img alt="Growth Rocks Logo" class="h-full w-auto object-contain brightness-150 grayscale hover:grayscale-0 transition-all" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3RVlvGP9gtUYhKbBo8ki4haEnPWDN9RpV1GnbedfURhtNQVQbwiw3C6nis_6uvOQm550XVPC8LWXy4UQn7UiGQbQktSuf74b-XG8ueBnbXDwUcWCzH9BwlfJCGltkImfcdXL0_WmAkmNWZXptCIVZEEu8_fSsCl8iU5SpIX7eelC3mTTTfhcMmjfR_X0GRcZQuffRmXeV9qxFD36zexa7Tuk0XgrjcV2VJRYZXFMcbHbhY5Vy5UUnqDxsh0cRunweKBAFxicewY0"/>
+</a>
+<div class="hidden lg:flex gap-10 items-center">
+<a class="nav-link" href="#work">Work</a>
+<a class="nav-link" href="#innovation">Services</a>
+<a class="nav-link" href="#ecosystem">Pricing</a>
+<a class="nav-link" href="#why-me">Why Me</a>
+<a class="nav-link" href="#partners">Contact</a>
+</div>
+<button class="primary-glow-btn px-6 py-2 rounded-full font-bold text-[10px] tracking-widest uppercase" onclick="document.getElementById('partners').scrollIntoView({behavior: 'smooth'})">Let's Talk</button>
+</div>
+</nav>
+<main class="relative z-10">
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden px-gutter pt-20" id="top">
+<div id="threejs-container-hero-bg"></div>
+<div class="relative z-10 text-center max-w-5xl">
+<div class="inline-flex items-center gap-3 px-5 py-2 rounded-full glass-card mb-10 border-primary/30 reveal-on-scroll">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse shadow-[0_0_12px_#00f2ff]"></span>
+<span class="text-label-caps uppercase tracking-[0.4em] text-primary text-[10px]">Engineering the Next Epoch</span>
+</div>
+<h1 class="hero-title text-display-lg-mobile md:text-display-2xl mb-8 text-white uppercase reveal-on-scroll stagger-1" id="hero-headline">
+                    Future-Proof<br/>
+<span class="text-gradient font-animate">Digital Innovation.</span>
+</h1>
+<p class="font-body text-body-lg text-on-surface-variant mb-14 max-w-2xl mx-auto leading-relaxed reveal-on-scroll stagger-2">
+                    We don't just build websites; we architect adaptive digital ecosystems. Cinematic interfaces layered with deep intelligence for brands that demand the extraordinary.
+                </p>
+<div class="flex flex-col sm:flex-row gap-6 justify-center reveal-on-scroll stagger-3">
+<button class="primary-glow-btn px-10 py-5 rounded-xl text-lg font-bold uppercase tracking-tighter" onclick="document.getElementById('partners').scrollIntoView({behavior: 'smooth'})">Initiate Discovery</button>
+<button class="glass-card px-10 py-5 rounded-xl text-lg font-bold border-white/10 hover:border-primary/50 uppercase tracking-tighter" onclick="document.getElementById('work').scrollIntoView({behavior: 'smooth'})">View The Lab</button>
+</div>
+</div>
+</section>
+<!-- Innovation Stats -->
+<section class="py-24 px-gutter">
+<div class="max-w-container-max mx-auto grid grid-cols-2 md:grid-cols-4 gap-6">
+<div class="glass-card p-10 rounded-2xl text-center reveal-on-scroll">
+<div class="text-5xl font-bold text-primary mb-2 tracking-tighter font-animate">99.9%</div>
+<div class="text-label-caps text-on-surface-variant uppercase text-[10px] tracking-widest">Uptime SLA</div>
+</div>
+<div class="glass-card p-10 rounded-2xl text-center reveal-on-scroll stagger-1">
+<div class="text-5xl font-bold text-secondary mb-2 tracking-tighter font-animate">0.8s</div>
+<div class="text-label-caps text-on-surface-variant uppercase text-[10px] tracking-widest">Avg LCP Speed</div>
+</div>
+<div class="glass-card p-10 rounded-2xl text-center reveal-on-scroll stagger-2">
+<div class="text-5xl font-bold text-primary mb-2 tracking-tighter font-animate">240%</div>
+<div class="text-label-caps text-on-surface-variant uppercase text-[10px] tracking-widest">ROI Increase</div>
+</div>
+<div class="glass-card p-10 rounded-2xl text-center reveal-on-scroll stagger-3">
+<div class="text-5xl font-bold text-secondary mb-2 tracking-tighter font-animate">∞</div>
+<div class="text-label-caps text-on-surface-variant uppercase text-[10px] tracking-widest">Scalability</div>
+</div>
+</div>
+</section>
+<!-- Project Showcase -->
+<section class="py-section-gap px-gutter max-w-container-max mx-auto overflow-visible" id="work">
+<div class="mb-24 flex flex-col md:flex-row items-end justify-between gap-8 reveal-on-scroll">
+<div class="max-w-2xl">
+<h2 class="font-headline-md text-white mb-6 uppercase tracking-tight font-animate">Designed for the Next Era.</h2>
+<p class="text-on-surface-variant text-lg">Rigorous engineering meets fluid aesthetics. Our selected works are blueprints of tomorrow's web.</p>
+</div>
+<a class="text-primary font-bold flex items-center gap-2 group uppercase text-sm tracking-widest font-animate" href="#">
+                    Exploration Gallery 
+                    <span class="material-symbols-outlined group-hover:translate-x-2 transition-transform">arrow_right_alt</span>
+</a>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8" id="why-me">
+<!-- Featured Project 1 -->
+<div class="lg:col-span-7 reveal-on-scroll">
+<div class="glass-card rounded-3xl overflow-hidden group p-3">
+<div class="relative aspect-[16/10] rounded-2xl overflow-hidden">
+<img alt="Project" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 grayscale group-hover:grayscale-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUDhi2cd2LW3TcPAh3dQXx1rUWT8mTRTt7F6fCt4Rq_hAGInGrmtTo1BzNU82i8ZEslcRlbsldswD6E2E6Q_yxv6wTsl7QDv1YHM-5a_Rsmk7uWxR14ezm8IaiWxb6NKh4VZPvQnSMRYlnYuXJvT1W9ZQWpzLgLaQ3yN2aerhc5YSgDk7WI05bNsKONhz661-C2RpTLGHUN1sNiWOsO9iR8ikbZyXMcB2A0BEKJr1xobdrPpf_R24hih4fpivZRxbpRv1eyqbsQjk"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-10">
+<span class="text-primary text-label-caps mb-3 uppercase tracking-[0.3em]">Neural Interface</span>
+<h3 class="text-4xl font-bold text-white mb-4 uppercase tracking-tighter font-animate">Quantum Lab UX</h3>
+<p class="text-on-surface-variant max-w-md">Real-time data visualization platform for deep-tech analytics.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Side Cards -->
+<div class="lg:col-span-5 flex flex-col gap-8 reveal-on-scroll stagger-2">
+<div class="glass-card p-10 rounded-3xl border-primary/20 group">
+<div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-8 border border-primary/20 text-primary transition-transform group-hover:rotate-12">
+<span class="material-symbols-outlined text-2xl">fluid_meditation</span>
+</div>
+<h3 class="text-2xl font-bold mb-4 text-white uppercase tracking-tight font-animate">Adaptive Design</h3>
+<p class="text-on-surface-variant">Interfaces that evolve with user behavior, leveraging machine learning to optimize conversion paths.</p>
+</div>
+<div class="glass-card p-10 rounded-3xl border-secondary/20 bg-secondary/5 group">
+<div class="w-12 h-12 rounded-xl bg-secondary/10 flex items-center justify-center mb-8 border border-secondary/20 text-secondary transition-transform group-hover:-rotate-12">
+<span class="material-symbols-outlined text-2xl">dynamic_form</span>
+</div>
+<h3 class="text-2xl font-bold mb-4 text-white uppercase tracking-tight font-animate">Cinematic Logic</h3>
+<p class="text-on-surface-variant">We bridge the gap between high-end motion graphics and high-performance React architectures.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Services Grid -->
+<section class="py-section-gap relative" id="innovation">
+<div class="glow-accent bg-primary/10 w-[1000px] h-[1000px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
+<div class="px-gutter max-w-container-max mx-auto relative z-10">
+<div class="text-center mb-24 reveal-on-scroll">
+<h2 class="font-display-lg text-display-lg-mobile md:text-5xl text-white mb-8 uppercase tracking-tight font-animate">The Innovation Ecosystem</h2>
+<p class="text-on-surface-variant max-w-2xl mx-auto text-xl">A full-spectrum design and engineering studio focused on future-proofing your brand.</p>
+</div>
+<div class="grid-safe">
+<div class="glass-card p-12 rounded-3xl group reveal-on-scroll">
+<div class="text-primary/75 text-7xl font-bold mb-8 group-hover:text-primary transition-all tracking-tighter group-hover:scale-110 origin-left">01</div>
+<h3 class="text-2xl font-bold mb-6 text-white uppercase tracking-tight font-animate">Next-Gen Architecture</h3>
+<p class="text-on-surface-variant leading-relaxed mb-10">Edge-rendered platforms built on Next.js and Vercel for instant load times and global scalability.</p>
+<div class="w-full h-[1px] bg-white/10 rounded-full overflow-hidden">
+<div class="w-0 group-hover:w-full h-full bg-primary transition-all duration-700"></div>
+</div>
+</div>
+<div class="glass-card p-12 rounded-3xl group reveal-on-scroll stagger-1">
+<div class="text-secondary/85 text-7xl font-bold mb-8 group-hover:text-secondary transition-all tracking-tighter group-hover:scale-110 origin-left">02</div>
+<h3 class="text-2xl font-bold mb-6 text-white uppercase tracking-tight font-animate">Generative Brand ID</h3>
+<p class="text-on-surface-variant leading-relaxed mb-10">Dynamic brand identities that utilize AI to create unique visual assets across every touchpoint.</p>
+<div class="w-full h-[1px] bg-white/10 rounded-full overflow-hidden">
+<div class="w-0 group-hover:w-full h-full bg-secondary transition-all duration-700"></div>
+</div>
+</div>
+<div class="glass-card p-12 rounded-3xl group reveal-on-scroll stagger-2">
+<div class="text-primary/75 text-7xl font-bold mb-8 group-hover:text-primary transition-all tracking-tighter group-hover:scale-110 origin-left">03</div>
+<h3 class="text-2xl font-bold mb-6 text-white uppercase tracking-tight font-animate">Cognitive UX Lab</h3>
+<p class="text-on-surface-variant leading-relaxed mb-10">Interface testing based on neural feedback and eye-tracking data to maximize focus and retention.</p>
+<div class="w-full h-[1px] bg-white/10 rounded-full overflow-hidden">
+<div class="w-0 group-hover:w-full h-full bg-primary transition-all duration-700"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Pricing -->
+<section class="py-section-gap px-gutter max-w-container-max mx-auto" id="ecosystem">
+<div class="text-center mb-24 reveal-on-scroll">
+<h2 class="font-headline-md text-white mb-6 uppercase tracking-tight font-animate">Investment Protocols</h2>
+<p class="text-on-surface-variant max-w-2xl mx-auto">Scalable solutions for startups and enterprises ready to own the future.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+<!-- Tier 1 -->
+<div class="glass-card p-10 rounded-[2.5rem] reveal-on-scroll flex flex-col">
+<span class="text-label-caps text-on-surface-variant mb-6 uppercase tracking-widest text-[10px]">Essentials</span>
+<div class="text-4xl font-bold text-white mb-4 tracking-tighter">₹7,999<span class="text-lg font-normal text-on-surface-variant"> / project</span></div>
+<p class="text-on-surface-variant mb-12 text-sm">Launch fast. Look sharp.</p>
+<ul class="space-y-5 flex-grow mb-16">
+<li class="flex items-center gap-4 text-xs font-semibold uppercase tracking-tight"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Up to 5 pages</li>
+<li class="flex items-center gap-4 text-xs font-semibold uppercase tracking-tight"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Mobile-first design</li>
+<li class="flex items-center gap-4 text-xs font-semibold uppercase tracking-tight"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Basic SEO setup</li>
+<li class="flex items-center gap-4 text-xs font-semibold uppercase tracking-tight"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Contact + WhatsApp</li>
+</ul>
+<button class="w-full py-5 rounded-xl glass-card hover:bg-white/10 font-bold uppercase tracking-widest text-[10px] border-white/10">Initiate Protocol</button>
+</div>
+<!-- Tier 2 - Featured -->
+<div class="glass-card p-10 rounded-[2.5rem] reveal-on-scroll stagger-1 flex flex-col border-primary/40 bg-primary/5 relative transform md:scale-105 z-20">
+<div class="absolute -top-5 left-1/2 -translate-x-1/2 bg-primary text-black px-6 py-2 rounded-full text-[9px] font-black uppercase tracking-[0.3em] shadow-[0_0_20px_rgba(0,242,255,0.4)]">Most Popular</div>
+<span class="text-label-caps text-primary mb-6 uppercase tracking-widest text-[10px]">Standard</span>
+<div class="text-4xl font-bold text-white mb-4 tracking-tighter">₹14,999<span class="text-lg font-normal text-on-surface-variant"> / project</span></div>
+<p class="text-on-surface-variant mb-12 text-sm">Most loved by growing brands.</p>
+<ul class="space-y-5 flex-grow mb-16">
+<li class="flex items-center gap-4 text-xs font-semibold uppercase tracking-tight"><span class="w-1.5 h-1.5 rounded-full bg-primary shadow-[0_0_8px_#00f2ff]"></span> Up to 10 pages</li>
+<li class="flex items-center gap-4 text-xs font-semibold uppercase tracking-tight"><span class="w-1.5 h-1.5 rounded-full bg-primary shadow-[0_0_8px_#00f2ff]"></span> Custom animations</li>
+<li class="flex items-center gap-4 text-xs font-semibold uppercase tracking-tight"><span class="w-1.5 h-1.5 rounded-full bg-primary shadow-[0_0_8px_#00f2ff]"></span> Advanced SEO</li>
+<li class="flex items-center gap-4 text-xs font-semibold uppercase tracking-tight"><span class="w-1.5 h-1.5 rounded-full bg-primary shadow-[0_0_8px_#00f2ff]"></span> CMS / blog</li>
+</ul>
+<button class="primary-glow-btn w-full py-5 rounded-xl font-bold uppercase tracking-widest text-[10px]">Authorize Advanced</button>
+</div>
+<!-- Tier 3 -->
+<div class="glass-card p-10 rounded-[2.5rem] reveal-on-scroll stagger-2 flex flex-col">
+<span class="text-label-caps text-on-surface-variant mb-6 uppercase tracking-widest text-[10px]">Premium</span>
+<div class="text-4xl font-bold text-white mb-4 tracking-tighter">₹19,999<span class="text-lg font-normal text-on-surface-variant"> / project</span></div>
+<p class="text-on-surface-variant mb-12 text-sm">Agency-grade, conversion-obsessed.</p>
+<ul class="space-y-5 flex-grow mb-16">
+<li class="flex items-center gap-4 text-xs font-semibold uppercase tracking-tight"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Unlimited pages</li>
+<li class="flex items-center gap-4 text-xs font-semibold uppercase tracking-tight"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> 3D / cinematic UI</li>
+<li class="flex items-center gap-4 text-xs font-semibold uppercase tracking-tight"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> eCom / bookings</li>
+<li class="flex items-center gap-4 text-xs font-semibold uppercase tracking-tight"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> 90-day care plan</li>
+</ul>
+<button class="w-full py-5 rounded-xl glass-card hover:bg-white/10 font-bold uppercase tracking-widest text-[10px] border-white/10">Access Omega</button>
+</div>
+</div>
+</section>
+<!-- Contact Form -->
+<section class="py-section-gap px-gutter relative" id="partners">
+<div class="max-w-5xl mx-auto">
+<div class="glass-card rounded-[3rem] p-10 md:p-20 relative overflow-hidden reveal-on-scroll">
+<div class="absolute -right-20 -top-20 w-80 h-80 bg-primary/10 blur-[100px] rounded-full"></div>
+<div class="absolute -left-20 -bottom-20 w-80 h-80 bg-secondary/10 blur-[100px] rounded-full"></div>
+<div class="relative z-10 grid lg:grid-cols-2 gap-16">
+<div>
+<h2 class="font-display-lg text-display-lg-mobile text-white mb-10 uppercase tracking-tight font-animate">Start Your<br/><span class="text-gradient">Evolution.</span></h2>
+<p class="text-on-surface-variant text-lg mb-12 max-w-sm">The future doesn't wait. Brief us on your project and we'll reply within 4 hours.</p>
+<div class="space-y-8">
+<div class="flex items-center gap-6 group">
+<div class="w-12 h-12 rounded-xl glass-card flex items-center justify-center text-primary border border-white/10 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">rocket_launch</span>
+</div>
+<div>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest font-bold">Global Ops</p>
+<p class="font-bold uppercase tracking-tight font-animate">Distributed Studio</p>
+</div>
+</div>
+<div class="flex items-center gap-6 group">
+<div class="w-12 h-12 rounded-xl glass-card flex items-center justify-center text-secondary border border-white/10 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">bolt</span>
+</div>
+<div>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest font-bold">Efficiency</p>
+<p class="font-bold uppercase tracking-tight font-animate">4h Response Target</p>
+</div>
+</div>
+</div>
+</div>
+<form class="space-y-4" onsubmit="event.preventDefault(); alert('Transmission Successful.');">
+<input class="w-full glass-card !bg-white/[0.02] border-white/10 rounded-2xl px-6 py-5 outline-none focus:border-primary/50 transition-all text-white placeholder:text-on-surface-variant/30 uppercase text-xs tracking-widest" placeholder="Identity / Name" required="" type="text"/>
+<input class="w-full glass-card !bg-white/[0.02] border-white/10 rounded-2xl px-6 py-5 outline-none focus:border-primary/50 transition-all text-white placeholder:text-on-surface-variant/30 uppercase text-xs tracking-widest" placeholder="Neural Link / Email" required="" type="email"/>
+<select class="w-full glass-card !bg-white/[0.02] border-white/10 rounded-2xl px-6 py-5 outline-none focus:border-primary/50 transition-all text-[#a3a3a3] appearance-none cursor-pointer uppercase text-xs tracking-widest">
+<option>Innovation Tier</option>
+<option>Protocol: Alpha</option>
+<option>Protocol: Omega</option>
+<option>Ecosystem Partnership</option>
+</select>
+<textarea class="w-full glass-card !bg-white/[0.02] border-white/10 rounded-2xl px-6 py-5 outline-none focus:border-primary/50 transition-all text-white placeholder:text-on-surface-variant/30 min-h-[120px] resize-none uppercase text-xs tracking-widest" placeholder="The Vision / Details..." required=""></textarea>
+<button class="primary-glow-btn w-full py-5 rounded-2xl font-bold text-sm flex items-center justify-center gap-4 group uppercase tracking-[0.2em]">
+                                Transmit Data
+                                <span class="material-symbols-outlined group-hover:translate-x-2 transition-transform">send</span>
+</button>
+</form>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="py-24 border-t border-white/5 relative z-10 bg-black/40">
+<div class="px-gutter max-w-container-max mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-start gap-12 mb-16">
+<div class="max-w-xs">
+<img alt="Logo" class="h-12 mb-8 brightness-150 grayscale cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3RVlvGP9gtUYhKbBo8ki4haEnPWDN9RpV1GnbedfURhtNQVQbwiw3C6nis_6uvOQm550XVPC8LWXy4UQn7UiGQbQktSuf74b-XG8ueBnbXDwUcWCzH9BwlfJCGltkImfcdXL0_WmAkmNWZXptCIVZEEu8_fSsCl8iU5SpIX7eelC3mTTTfhcMmjfR_X0GRcZQuffRmXeV9qxFD36zexa7Tuk0XgrjcV2VJRYZXFMcbHbhY5Vy5UUnqDxsh0cRunweKBAFxicewY0"/>
+<p class="text-on-surface-variant text-xs font-semibold uppercase tracking-widest leading-relaxed">Archiving the present, engineering the future. Our digital ecosystems are built to outlast trends.</p>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-12">
+<div class="flex flex-col gap-4">
+<span class="text-white font-bold text-[10px] tracking-widest uppercase">Systems</span>
+<a class="text-on-surface-variant hover:text-primary text-[10px] uppercase tracking-widest font-animate" href="#innovation">Design Engine</a>
+<a class="text-on-surface-variant hover:text-primary text-[10px] uppercase tracking-widest font-animate" href="#innovation">Neuro-UI</a>
+<a class="text-on-surface-variant hover:text-primary text-[10px] uppercase tracking-widest font-animate" href="#innovation">Edge Node</a>
+</div>
+<div class="flex flex-col gap-4">
+<span class="text-white font-bold text-[10px] tracking-widest uppercase">Studio</span>
+<a class="text-on-surface-variant hover:text-primary text-[10px] uppercase tracking-widest font-animate" href="#work">The Lab</a>
+<a class="text-on-surface-variant hover:text-primary text-[10px] uppercase tracking-widest font-animate" href="#">Whitepaper</a>
+<a class="text-on-surface-variant hover:text-primary text-[10px] uppercase tracking-widest font-animate" href="#">Roadmap</a>
+</div>
+<div class="flex flex-col gap-4">
+<span class="text-white font-bold text-[10px] tracking-widest uppercase">Connect</span>
+<a class="text-on-surface-variant hover:text-primary text-[10px] uppercase tracking-widest font-animate" href="#partners">Transmission</a>
+<a class="text-on-surface-variant hover:text-primary text-[10px] uppercase tracking-widest font-animate" href="#">Matrix Link</a>
+</div>
+</div>
+</div>
+<div class="flex flex-col md:flex-row justify-between items-center gap-8 pt-8 border-t border-white/5 text-[10px] text-white/70 uppercase tracking-[0.3em] font-bold">
+<p class="">© 2026 Growth Rocks Protocol. All Rights Reserved.</p>
+<p class="">Designed by Zunain · Future-Proof Certified</p>
+</div>
+</div>
+</footer>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Navigation Smooth Scroll (Custom links)
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // 2. 3D Animation Background
+            (function() {
+                const container = document.getElementById('threejs-container-hero-bg');
+                if (!container) return;
+
+                const width = container.clientWidth || window.innerWidth;
+                const height = container.clientHeight || window.innerHeight;
+
+                const scene = new THREE.Scene();
+                const camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000);
+                const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+
+                renderer.setSize(width, height);
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+                container.appendChild(renderer.domElement);
+
+                const crystalGroup = new THREE.Group();
+                scene.add(crystalGroup);
+
+                const geometry = new THREE.IcosahedronGeometry(1, 0);
+                const material = new THREE.MeshPhongMaterial({
+                    color: 0x00f2fe,
+                    wireframe: true,
+                    transparent: true,
+                    opacity: 0.15
+                });
+
+                for (let i = 0; i < 20; i++) {
+                    const mesh = new THREE.Mesh(geometry, material);
+                    mesh.position.set(
+                        (Math.random() - 0.5) * 25,
+                        (Math.random() - 0.5) * 25,
+                        (Math.random() - 0.5) * 15
+                    );
+                    mesh.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, 0);
+                    mesh.scale.setScalar(Math.random() * 0.8 + 0.3);
+                    crystalGroup.add(mesh);
+                }
+
+                const light = new THREE.DirectionalLight(0xffffff, 1.2);
+                light.position.set(5, 5, 5);
+                scene.add(light);
+                scene.add(new THREE.AmbientLight(0x404040, 1.5));
+
+                camera.position.z = 15;
+
+                const animate = () => {
+                    requestAnimationFrame(animate);
+                    crystalGroup.rotation.y += 0.001;
+                    crystalGroup.children.forEach(c => {
+                        c.rotation.x += 0.003;
+                        c.position.y += Math.sin(Date.now() * 0.0005 + c.position.x) * 0.005;
+                    });
+                    renderer.render(scene, camera);
+                };
+
+                window.addEventListener('resize', () => {
+                    const w = container.clientWidth || window.innerWidth;
+                    const h = container.clientHeight || window.innerHeight;
+                    camera.aspect = w / h;
+                    camera.updateProjectionMatrix();
+                    renderer.setSize(w, h);
+                });
+
+                animate();
+            })();
+
+            // 3. Custom Cursor Tracking
+            const initCursor = () => {
+                const cursor = document.getElementById('cursor');
+                let mouseX = 0, mouseY = 0, cursorX = 0, cursorY = 0;
+
+                document.addEventListener('mousemove', e => {
+                    mouseX = e.clientX;
+                    mouseY = e.clientY;
+                });
+
+                const animate = () => {
+                    cursorX += (mouseX - cursorX) * 0.15;
+                    cursorY += (mouseY - cursorY) * 0.15;
+                    cursor.style.left = `${cursorX}px`;
+                    cursor.style.top = `${cursorY}px`;
+                    requestAnimationFrame(animate);
+                };
+                animate();
+
+                document.querySelectorAll('button, a, .glass-card, input, select, textarea').forEach(el => {
+                    el.addEventListener('mouseenter', () => {
+                        cursor.style.width = '60px';
+                        cursor.style.height = '60px';
+                        cursor.style.background = 'rgba(0, 242, 255, 0.1)';
+                        cursor.style.border = '1px solid rgba(0, 242, 255, 0.4)';
+                    });
+                    el.addEventListener('mouseleave', () => {
+                        cursor.style.width = '12px';
+                        cursor.style.height = '12px';
+                        cursor.style.background = '#00f2ff';
+                        cursor.style.border = 'none';
+                    });
+                });
+            };
+
+            // 4. Sophisticated Intersection Observer for Scroll Entrance
+            const initReveal = () => {
+                const options = {
+                    threshold: 0.1,
+                    rootMargin: "0px 0px -100px 0px"
+                };
+
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('active');
+                        }
+                    });
+                }, options);
+
+                document.querySelectorAll('.reveal-on-scroll').forEach(el => {
+                    observer.observe(el);
+                });
+            };
+
+            initCursor();
+            initReveal();
+        });
+    </script>
+</body></html>

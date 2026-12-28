@@ -1,0 +1,791 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Growth Rocks | Premium Websites that Convert</title>
+<meta content="Cinematic, conversion-obsessed websites for brands that refuse to look ordinary. Growth-focused web design and development." name="description">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed": "#1c1b1b",
+                        "on-primary-container": "#636565",
+                        "tertiary-fixed": "#e2e2e2",
+                        "surface-bright": "#3a3939",
+                        "error-container": "#93000a",
+                        "primary-fixed-dim": "#c6c6c7",
+                        "surface-dim": "#141313",
+                        "surface-tint": "#c6c6c7",
+                        "on-surface-variant": "#c4c7c8",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "tertiary-container": "#e2e2e2",
+                        "outline": "#8e9192",
+                        "on-primary-fixed-variant": "#454747",
+                        "background": "#050505",
+                        "on-error": "#690005",
+                        "inverse-on-surface": "#313030",
+                        "outline-variant": "#444748",
+                        "inverse-surface": "#e5e2e1",
+                        "on-secondary": "#313030",
+                        "on-primary": "#2f3131",
+                        "primary-container": "#e2e2e2",
+                        "surface-container-low": "#1c1b1b",
+                        "surface-container": "#201f1f",
+                        "on-error-container": "#ffdad6",
+                        "tertiary": "#ffffff",
+                        "secondary": "#c8c6c5",
+                        "on-surface": "#e5e2e1",
+                        "on-secondary-fixed-variant": "#474646",
+                        "surface-container-highest": "#353434",
+                        "surface-container-high": "#2a2a2a",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "surface": "#141313",
+                        "error": "#ffb4ab",
+                        "inverse-primary": "#5d5f5f",
+                        "primary": "#ffffff",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "surface-container-lowest": "#0e0e0e",
+                        "secondary-fixed": "#e5e2e1",
+                        "surface-variant": "#353434",
+                        "primary-fixed": "#e2e2e2",
+                        "on-secondary-container": "#bab8b7",
+                        "on-primary-fixed": "#1a1c1c",
+                        "on-background": "#e5e2e1",
+                        "on-tertiary-container": "#636565",
+                        "secondary-container": "#4a4949",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "on-tertiary": "#2f3131"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "48px",
+                        "section-gap": "160px",
+                        "stack-md": "24px",
+                        "stack-sm": "8px",
+                        "gutter": "32px",
+                        "container-max": "1440px"
+                    },
+                    "fontFamily": {
+                        "display-2xl": ["Space Grotesk"],
+                        "display-lg-mobile": ["Space Grotesk"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Space Grotesk"],
+                        "display-lg": ["Space Grotesk"],
+                        "label-caps": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-2xl": ["120px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                        "display-lg-mobile": ["48px", {"lineHeight": "1.15", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                        "body-lg": ["20px", {"lineHeight": "1.6", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                        "headline-md": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "display-lg": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.03em", "fontWeight": "700"}],
+                        "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #050505;
+            color: #e5e2e1;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .primary-gradient-btn {
+            background: linear-gradient(135deg, #ffffff 0%, #e2e2e2 50%, #8e9192 100%);
+            color: #0e0e0e;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .primary-gradient-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+            transform: rotate(45deg);
+            transition: 0.5s;
+        }
+
+        .primary-gradient-btn:hover::after {
+            left: 100%;
+        }
+
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .reveal-on-scroll.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .shimmer-text {
+            background: linear-gradient(90deg, #ffffff, #8e9192, #ffffff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 4s linear infinite;
+        }
+
+        @keyframes shimmer {
+            to { background-position: 200% center; }
+        }
+
+        .custom-cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid white;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.15s ease-out;
+            mix-blend-mode: difference;
+            transform: translate(-50%, -50%);
+        }
+
+        .spotlight {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 1;
+            transform: translate(-50%, -50%);
+            will-change: transform;
+        }
+
+        .animate-scroll {
+            display: flex;
+            animation: scroll 40s linear infinite;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        
+        .nav-link {
+            @apply text-on-surface-variant hover:text-primary transition-colors font-body-md relative after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[1px] after:bg-primary after:transition-all hover:after:w-full;
+        }
+
+        .perspective-container {
+            perspective: 1000px;
+        }
+
+        /* Prevent layout shift from WebGL canvas */
+        #shader-canvas-ANIMATION_2 {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md bg-background text-on-background">
+<div class="custom-cursor" id="cursor" style="left: 640px; top: 3919.5px;"></div>
+<!-- TopNavBar -->
+<nav aria-label="Main navigation" class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-2xl border-b border-outline-variant/10 h-20" role="navigation">
+<div class="flex justify-between items-center h-full px-gutter max-w-container-max mx-auto">
+<a aria-label="Growth Rocks Home" class="h-10 flex items-center" href="#">
+<img alt="Growth Rocks Logo" class="h-full w-auto object-contain brightness-200" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQ2PFZG-7SlPHttOKLjhlyus0sRmG339utjHewBm4j7gk6XlREywGopT9TluQAGxTcu2JPSfv74L5EkpDIfS53gAbhTcyfh0NOHE64vZnrv9dC1bmKcdh8ZJ8Egvd6qTYD_vxTT558dGce-G3cPWtVaJg3ZZLRmnpTVKToqYuoDhEVR1ASahYb6zAw9FYt1Fs4aKgM10io6hdiglS0B83FqYcHnc9svawqKY1gx0fXMKrE8y46Wbyrnlec4Dcdcv2SOvEkf4Sdjr8">
+</a>
+<div class="hidden md:flex gap-8 items-center">
+<a class="nav-link" href="#about">About</a>
+<a class="nav-link" href="#services">Services</a>
+<a class="nav-link" href="#portfolio">Portfolio</a>
+<a class="nav-link" href="#pricing">Pricing</a>
+<a class="nav-link" href="#why-me">Why Me</a>
+<a class="nav-link" href="#contact">Contact</a>
+</div>
+<button aria-label="Start a Project" class="primary-gradient-btn px-6 py-2.5 rounded-full font-bold transition-transform hover:scale-105 active:scale-95 text-sm uppercase tracking-wider">Start a Project</button>
+</div>
+</nav>
+<main class="pt-20">
+<!-- Hero Section -->
+<section class="relative min-h-[90vh] flex items-center justify-center overflow-hidden px-gutter">
+<!-- Background WebGL Shader (ANIMATION_2) -->
+<div class="absolute inset-0 z-0">
+<canvas id="shader-canvas-ANIMATION_2" width="3400" height="6427"></canvas>
+<div class="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background opacity-80"></div>
+</div>
+<div class="spotlight" id="spotlight"></div>
+<div class="relative z-10 text-center max-w-5xl pt-12">
+<div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-outline-variant/30 bg-surface-container-low/50 backdrop-blur-md mb-10 reveal-on-scroll">
+<span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+<span class="text-label-caps uppercase tracking-widest text-on-surface-variant text-[10px]">Now Booking · 2 slots remaining</span>
+</div>
+<h1 class="font-display-2xl text-display-lg-mobile md:text-display-2xl mb-8 leading-[1.1] tracking-tighter text-primary reveal-on-scroll">
+                Websites that Convert.<br>
+<span class="shimmer-text">Not just exist.</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-12 max-w-2xl mx-auto reveal-on-scroll opacity-90">
+                We don't just build websites. We build growth. Cinematic, conversion-obsessed sites for brands that refuse to look ordinary.
+            </p>
+<div class="flex flex-col sm:flex-row gap-6 justify-center reveal-on-scroll">
+<button class="primary-gradient-btn px-10 py-5 rounded-full text-lg font-bold transition-transform hover:scale-105">Start Your Project</button>
+<button class="px-10 py-5 rounded-full text-lg font-bold border border-outline-variant/30 hover:bg-surface-container-high/50 backdrop-blur-sm transition-all hover:scale-105">View Selected Work</button>
+</div>
+<!-- Stats -->
+<div class="grid grid-cols-3 gap-12 mt-24 max-w-3xl mx-auto reveal-on-scroll border-t border-outline-variant/10 pt-12">
+<div class="flex flex-col">
+<span class="font-display-lg text-5xl md:text-6xl text-primary">50+</span>
+<span class="text-label-caps text-on-surface-variant mt-2">Projects</span>
+</div>
+<div class="flex flex-col">
+<span class="font-display-lg text-5xl md:text-6xl text-primary">100%</span>
+<span class="text-label-caps text-on-surface-variant mt-2">Happy Clients</span>
+</div>
+<div class="flex flex-col">
+<span class="font-display-lg text-5xl md:text-6xl text-primary">10x</span>
+<span class="text-label-caps text-on-surface-variant mt-2">Avg. Conversions</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Luxury Edition Separator -->
+<section class="relative h-[60vh] overflow-hidden">
+<img alt="Luxury Cliffside Architecture" class="w-full h-full object-cover opacity-40 grayscale hover:grayscale-0 transition-all duration-1000" loading="lazy" src="https://lh3.googleusercontent.com/aida/AP1WRLtLtN8tmVVf2Iwkn4P2ouy7vtJ_WSreoC8nnBnRvQ0tGV9TyFA3-P6VvIr29wPNbkYIAmILiIBcBOTKgb29m_qTpbXW3XZx1pRuhCcwH7giwnHeMmhOhdlxS2XICD6ZwOdji96vRYdQ-DzsLRB_zdQg-PIQdaYLCge9T_RnMrCdcqx0U8pBCEGUdQJDuo92oh2JwhA7jZJYMEaPeWP3kIExii0DIB0eERRWo22Cv7P1NGno93oIQBh15w">
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background"></div>
+</section>
+<!-- Portfolio Section -->
+<section class="py-section-gap px-gutter max-w-container-max mx-auto" id="portfolio">
+<div class="text-center mb-20 reveal-on-scroll">
+<h2 class="font-headline-md text-headline-md text-primary mb-6">Crafted for brands that refuse to blend in.</h2>
+<p class="text-on-surface-variant max-w-2xl mx-auto text-lg">A small sample. Each project shipped fast, ranked higher, converted harder.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-16 perspective-container">
+<!-- Neelam Hospitals -->
+<div class="group reveal-on-scroll">
+<div class="relative aspect-video rounded-[32px] overflow-hidden glass-card mb-8"><div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-80 z-10"></div><img alt="New Classic Furniture Storefront" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000" loading="lazy" src="https://lh3.googleusercontent.com/aida/AP1WRLsaLe7TaKQdAcBSwqgz8jSjDwA0Wz15OM84sSWyZ97_P1_9It8HuOwTAKr5kBJHpi055BXvbAGeCshs71SRsh4GS6Q_ZYuiVvpbDNtK9SwWkWeW8XvIH6hcYr62VJjI7ONrXNQbKjJ_kRcLXsYj9RWEQCJmbiOzDtY3_XdPIP4ao52tq6XhOg19LdbB_3sR8B6DWhVlNbF0u7QjAnNXhHshdmCgSoBeppl9kmUJaMfDN7tqInPemwtZIhg"><div class="absolute bottom-10 left-10 z-20 pr-10"><p class="text-label-caps text-primary/60 mb-3 tracking-[0.2em]">E-COMMERCE · MANUFACTURING</p><h4 class="text-3xl font-bold mb-3">New Classic Furniture</h4><p class="text-on-surface-variant text-base max-w-lg leading-relaxed">Direct-to-consumer furniture storefront. 35+ years of craft, digitized for growth.</p></div></div>
+</div>
+<!-- AI Tech -->
+<div class="group reveal-on-scroll" style="transition-delay: 200ms;">
+<div class="relative aspect-video rounded-[32px] overflow-hidden glass-card mb-8">
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-80 z-10"></div>
+<img alt="AI Tech Landing Page" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000" loading="lazy" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUDhi2cd2LW3TcPAh3dQXx1rUWT8mTRTt7F6fCt4Rq_hAGInGrmtTo1BzNU82i8ZEslcRlbsldswD6E2E6Q_yxv6wTsl7QDv1YHM-5a_Rsmk7uWxR14ezm8IaiWxb6NKh4VZPvQnSMRYlnYuXJvT1W9ZQWpzLgLaQ3yN2aerhc5YSgDk7WI05bNsKONhz661-C2RpTLGHUN1sNiWOsO9iR8ikbZyXMcB2A0BEKJr1xobdrPpf_R24hih4fpivZRxbpRv1eyqbsQjk">
+<div class="absolute bottom-10 left-10 z-20 pr-10">
+<p class="text-label-caps text-primary/60 mb-3 tracking-[0.2em]">IT SERVICES · STANDARD</p>
+<h4 class="text-3xl font-bold mb-3">AI Tech</h4>
+<p class="text-on-surface-variant text-base max-w-lg leading-relaxed">Sleek digital storefront that turns scrollers into service requests. Instant WhatsApp + CTA on every page.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Services Section -->
+<section class="py-section-gap bg-surface-container-lowest/30" id="services">
+<div class="px-gutter max-w-container-max mx-auto">
+<div class="text-center mb-20 reveal-on-scroll">
+<h2 class="font-headline-md text-headline-md text-primary mb-6">One designer. Six superpowers.</h2>
+<p class="text-on-surface-variant max-w-2xl mx-auto text-lg">Engineered to move the metric that matters.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Service Cards -->
+<div class="glass-card p-12 rounded-[40px] group reveal-on-scroll">
+<div class="w-14 h-14 rounded-2xl bg-primary/5 border border-primary/10 flex items-center justify-center mb-8 group-hover:bg-primary/10 transition-all">
+<span class="material-symbols-outlined text-primary text-3xl">draw</span>
+</div>
+<h3 class="font-bold text-2xl mb-4">Custom Web Design</h3>
+<p class="text-on-surface-variant leading-relaxed">Cinematic, brand-first sites designed pixel-by-pixel — never templated.</p>
+</div>
+<div class="glass-card p-12 rounded-[40px] group reveal-on-scroll" style="transition-delay: 100ms;">
+<div class="w-14 h-14 rounded-2xl bg-primary/5 border border-primary/10 flex items-center justify-center mb-8 group-hover:bg-primary/10 transition-all">
+<span class="material-symbols-outlined text-primary text-3xl">shopping_bag</span>
+</div>
+<h3 class="font-bold text-2xl mb-4">eCommerce Builds</h3>
+<p class="text-on-surface-variant leading-relaxed">Shopify &amp; headless stores engineered for AOV and conversion optimization.</p>
+</div>
+<div class="glass-card p-12 rounded-[40px] group reveal-on-scroll" style="transition-delay: 200ms;">
+<div class="w-14 h-14 rounded-2xl bg-primary/5 border border-primary/10 flex items-center justify-center mb-8 group-hover:bg-primary/10 transition-all">
+<span class="material-symbols-outlined text-primary text-3xl">search</span>
+</div>
+<h3 class="font-bold text-2xl mb-4">SEO Foundations</h3>
+<p class="text-on-surface-variant leading-relaxed">Technical SEO, schema, and content architecture baked in from day one.</p>
+</div>
+<div class="glass-card p-12 rounded-[40px] group reveal-on-scroll">
+<div class="w-14 h-14 rounded-2xl bg-primary/5 border border-primary/10 flex items-center justify-center mb-8 group-hover:bg-primary/10 transition-all">
+<span class="material-symbols-outlined text-primary text-3xl">bolt</span>
+</div>
+<h3 class="font-bold text-2xl mb-4">Performance Engineering</h3>
+<p class="text-on-surface-variant leading-relaxed">Sub-1.5s LCP, 95+ Lighthouse scores, edge-rendered for global speed.</p>
+</div>
+<div class="glass-card p-12 rounded-[40px] group reveal-on-scroll" style="transition-delay: 100ms;">
+<div class="w-14 h-14 rounded-2xl bg-primary/5 border border-primary/10 flex items-center justify-center mb-8 group-hover:bg-primary/10 transition-all">
+<span class="material-symbols-outlined text-primary text-3xl">ink_pen</span>
+</div>
+<h3 class="font-bold text-2xl mb-4">Brand &amp; Copy</h3>
+<p class="text-on-surface-variant leading-relaxed">Positioning, voice, and conversion copy that actually speaks to your users.</p>
+</div>
+<div class="glass-card p-12 rounded-[40px] group reveal-on-scroll" style="transition-delay: 200ms;">
+<div class="w-14 h-14 rounded-2xl bg-primary/5 border border-primary/10 flex items-center justify-center mb-8 group-hover:bg-primary/10 transition-all">
+<span class="material-symbols-outlined text-primary text-3xl">trending_up</span>
+</div>
+<h3 class="font-bold text-2xl mb-4">Care &amp; Growth</h3>
+<p class="text-on-surface-variant leading-relaxed">Monthly retainers for updates, A/B tests, and data-driven CRO experiments.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Pricing Section -->
+<section class="py-section-gap px-gutter max-w-container-max mx-auto" id="pricing">
+<div class="text-center mb-20 reveal-on-scroll">
+<h2 class="font-headline-md text-headline-md text-primary mb-6">Honest pricing. No surprises.</h2>
+<p class="text-on-surface-variant max-w-2xl mx-auto text-lg">Pick a tier. Lock the scope. Ship in weeks — not quarters.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Essentials -->
+<div class="glass-card p-10 rounded-[48px] flex flex-col reveal-on-scroll">
+<h3 class="text-2xl font-bold mb-2">Essentials</h3>
+<p class="text-on-surface-variant text-sm mb-8">Launch fast. Look sharp.</p>
+<div class="text-4xl font-bold text-primary mb-10">₹7,999<span class="text-lg text-on-surface-variant font-normal"> / project</span></div>
+<ul class="space-y-5 mb-12 flex-grow" role="list">
+<li class="flex items-center gap-3 text-sm text-on-surface-variant"><span aria-hidden="true" class="material-symbols-outlined text-primary text-lg">check_circle</span> Up to 5 pages</li>
+<li class="flex items-center gap-3 text-sm text-on-surface-variant"><span aria-hidden="true" class="material-symbols-outlined text-primary text-lg">check_circle</span> Mobile-first design</li>
+<li class="flex items-center gap-3 text-sm text-on-surface-variant"><span aria-hidden="true" class="material-symbols-outlined text-primary text-lg">check_circle</span> Basic SEO setup</li>
+<li class="flex items-center gap-3 text-sm text-on-surface-variant"><span aria-hidden="true" class="material-symbols-outlined text-primary text-lg">check_circle</span> Contact + WhatsApp</li>
+<li class="flex items-center gap-3 text-sm text-on-surface-variant"><span aria-hidden="true" class="material-symbols-outlined text-primary text-lg">check_circle</span> 2 revisions</li>
+</ul>
+<button class="w-full py-4 rounded-full border border-outline-variant/30 font-bold hover:bg-surface-container-high transition-all uppercase tracking-widest text-xs">Choose Essentials</button>
+</div>
+<!-- Standard -->
+<div class="glass-card p-10 rounded-[48px] flex flex-col border-primary/30 bg-white/[0.04] relative reveal-on-scroll" style="transition-delay: 100ms;">
+<div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary text-on-primary px-5 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest shadow-xl z-10">Most Popular</div>
+<h3 class="text-2xl font-bold mb-2">Standard</h3>
+<p class="text-on-surface-variant text-sm mb-8">Loved by growing brands.</p>
+<div class="text-4xl font-bold text-primary mb-10">₹14,999<span class="text-lg text-on-surface-variant font-normal"> / project</span></div>
+<ul class="space-y-5 mb-12 flex-grow" role="list">
+<li class="flex items-center gap-3 text-sm text-on-surface-variant"><span aria-hidden="true" class="material-symbols-outlined text-primary text-lg">check_circle</span> Up to 10 pages</li>
+<li class="flex items-center gap-3 text-sm text-on-surface-variant"><span aria-hidden="true" class="material-symbols-outlined text-primary text-lg">check_circle</span> Custom animations</li>
+<li class="flex items-center gap-3 text-sm text-on-surface-variant"><span aria-hidden="true" class="material-symbols-outlined text-primary text-lg">check_circle</span> Advanced SEO</li>
+<li class="flex items-center gap-3 text-sm text-on-surface-variant"><span aria-hidden="true" class="material-symbols-outlined text-primary text-lg">check_circle</span> CMS / blog integration</li>
+<li class="flex items-center gap-3 text-sm text-on-surface-variant"><span aria-hidden="true" class="material-symbols-outlined text-primary text-lg">check_circle</span> Lead capture funnel</li>
+<li class="flex items-center gap-3 text-sm text-on-surface-variant"><span aria-hidden="true" class="material-symbols-outlined text-primary text-lg">check_circle</span> 4 revisions</li>
+</ul>
+<button class="primary-gradient-btn w-full py-4 rounded-full font-bold uppercase tracking-widest text-xs shadow-lg shadow-white/5">Choose Standard</button>
+</div>
+<!-- Premium -->
+<div class="glass-card p-10 rounded-[48px] flex flex-col reveal-on-scroll" style="transition-delay: 200ms;">
+<h3 class="text-2xl font-bold mb-2">Premium</h3>
+<p class="text-on-surface-variant text-sm mb-8">Agency-grade excellence.</p>
+<div class="text-4xl font-bold text-primary mb-10">₹19,999<span class="text-lg text-on-surface-variant font-normal"> / project</span></div>
+<ul class="space-y-5 mb-12 flex-grow" role="list">
+<li class="flex items-center gap-3 text-sm text-on-surface-variant"><span aria-hidden="true" class="material-symbols-outlined text-primary text-lg">check_circle</span> Unlimited pages</li>
+<li class="flex items-center gap-3 text-sm text-on-surface-variant"><span aria-hidden="true" class="material-symbols-outlined text-primary text-lg">check_circle</span> 3D / cinematic UI</li>
+<li class="flex items-center gap-3 text-sm text-on-surface-variant"><span aria-hidden="true" class="material-symbols-outlined text-primary text-lg">check_circle</span> eCom / bookings</li>
+<li class="flex items-center gap-3 text-sm text-on-surface-variant"><span aria-hidden="true" class="material-symbols-outlined text-primary text-lg">check_circle</span> A/B testing setup</li>
+<li class="flex items-center gap-3 text-sm text-on-surface-variant"><span aria-hidden="true" class="material-symbols-outlined text-primary text-lg">check_circle</span> 90-day care plan</li>
+<li class="flex items-center gap-3 text-sm text-on-surface-variant"><span aria-hidden="true" class="material-symbols-outlined text-primary text-lg">check_circle</span> Unlimited revisions</li>
+</ul>
+<button class="w-full py-4 rounded-full border border-outline-variant/30 font-bold hover:bg-surface-container-high transition-all uppercase tracking-widest text-xs">Choose Premium</button>
+</div>
+</div>
+</section>
+<!-- Why Me Section -->
+<section class="py-section-gap px-gutter max-w-container-max mx-auto" id="why-me">
+<div class="grid lg:grid-cols-3 gap-20">
+<div class="lg:col-span-1 reveal-on-scroll">
+<h2 class="font-headline-md text-headline-md text-primary mb-8 leading-tight">An agency-grade team in one obsessed designer.</h2>
+<p class="text-on-surface-variant text-lg mb-10 leading-relaxed">I've built sites for jewellers, AI startups, hospitality groups, and D2C brands. The same world-class standard, every single time.</p>
+<button class="primary-gradient-btn px-10 py-5 rounded-full font-bold transition-transform hover:scale-105">Let's Talk Business</button>
+</div>
+<div class="lg:col-span-2 grid sm:grid-cols-2 gap-8 perspective-container">
+<!-- Point Cards -->
+<div class="glass-card p-10 rounded-[32px] reveal-on-scroll">
+<div class="w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-primary">schedule</span>
+</div>
+<h4 class="text-xl font-bold mb-3">Ship in 2–4 weeks</h4>
+<p class="text-on-surface-variant text-sm leading-relaxed">No 6-month engagements. Tight scope, ruthless focus, fast launch without quality compromise.</p>
+</div>
+<div class="glass-card p-10 rounded-[32px] reveal-on-scroll" style="transition-delay: 100ms;">
+<div class="w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-primary">analytics</span>
+</div>
+<h4 class="text-xl font-bold mb-3">Conversion-first</h4>
+<p class="text-on-surface-variant text-sm leading-relaxed">Every pixel earns its place. Designed specifically to move the metric that matters most to you.</p>
+</div>
+<div class="glass-card p-10 rounded-[32px] reveal-on-scroll" style="transition-delay: 200ms;">
+<div class="w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-primary">person</span>
+</div>
+<h4 class="text-xl font-bold mb-3">Direct to me</h4>
+<p class="text-on-surface-variant text-sm leading-relaxed">No account managers. You message me. I design. I build. I ship. Zero communication loss.</p>
+</div>
+<div class="glass-card p-10 rounded-[32px] reveal-on-scroll" style="transition-delay: 300ms;">
+<div class="w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-primary">verified_user</span>
+</div>
+<h4 class="text-xl font-bold mb-3">30-day guarantee</h4>
+<p class="text-on-surface-variant text-sm leading-relaxed">If you don't love the final product, I keep working until you do. Pure performance, zero risk.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonials -->
+<section class="py-section-gap bg-surface-container-high/10 overflow-hidden">
+<div class="px-gutter max-w-container-max mx-auto mb-16 reveal-on-scroll">
+<div class="flex flex-col items-center">
+<div aria-label="5 star rating" class="flex gap-1 text-yellow-500 mb-6">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-primary text-center">Trusted by Industry Leaders</h2>
+</div>
+</div>
+<div class="flex gap-8 animate-scroll whitespace-nowrap px-gutter">
+<!-- Testimonial Items -->
+<div class="flex gap-8 shrink-0">
+<div class="w-[500px] glass-card p-12 rounded-[48px] whitespace-normal">
+<p class="font-body-lg text-body-lg mb-10 italic leading-relaxed">"Growth Rocks transformed our outdated platform into a high-converting machine. The AI integration alone saved us 20 hours a week in manual lead sorting."</p>
+<div class="flex items-center gap-5">
+<div class="w-14 h-14 rounded-full bg-surface-container-high border border-outline-variant/20 flex items-center justify-center font-bold text-primary">JV</div>
+<div>
+<p class="font-bold text-lg">Julian Vane</p>
+<p class="text-sm text-on-surface-variant">CEO, TechFlow Inc.</p>
+</div>
+</div>
+</div>
+<div class="w-[500px] glass-card p-12 rounded-[48px] whitespace-normal">
+<p class="font-body-lg text-body-lg mb-10 italic leading-relaxed">"The aesthetic precision and technical execution were flawless. It's rare to find a partner who understands both design and business logic so deeply."</p>
+<div class="flex items-center gap-5">
+<div class="w-14 h-14 rounded-full bg-surface-container-high border border-outline-variant/20 flex items-center justify-center font-bold text-primary">ER</div>
+<div>
+<p class="font-bold text-lg">Elena Rodriguez</p>
+<p class="text-sm text-on-surface-variant">Founder, PureHealth</p>
+</div>
+</div>
+</div>
+<!-- Clones for seamless loop -->
+<div class="w-[500px] glass-card p-12 rounded-[48px] whitespace-normal">
+<p class="font-body-lg text-body-lg mb-10 italic leading-relaxed">"Growth Rocks transformed our outdated platform into a high-converting machine. The AI integration alone saved us 20 hours a week in manual lead sorting."</p>
+<div class="flex items-center gap-5">
+<div class="w-14 h-14 rounded-full bg-surface-container-high border border-outline-variant/20 flex items-center justify-center font-bold text-primary">JV</div>
+<div>
+<p class="font-bold text-lg">Julian Vane</p>
+<p class="text-sm text-on-surface-variant">CEO, TechFlow Inc.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact Section -->
+<section class="py-section-gap px-gutter max-w-container-max mx-auto" id="contact">
+<div class="glass-card rounded-[64px] p-10 md:p-24 relative overflow-hidden reveal-on-scroll">
+<div class="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/5 blur-[160px] rounded-full -translate-y-1/2 translate-x-1/2"></div>
+<div class="grid lg:grid-cols-2 gap-20 relative z-10">
+<div>
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-10 tracking-tighter leading-[1]">Ready to build growth?</h2>
+<p class="text-on-surface-variant text-body-lg mb-16 leading-relaxed max-w-md">Drop a few details. I'll reply on WhatsApp within a few hours — no forms, no gatekeepers, just growth.</p>
+<div class="space-y-8">
+<div class="flex items-center gap-5">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-xl">location_on</span>
+</div>
+<span class="text-lg">Karnataka, India</span>
+</div>
+<div class="flex items-center gap-5">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-xl">bolt</span>
+</div>
+<span class="text-lg">Avg. response: under 4 hours</span>
+</div>
+<div class="flex items-center gap-5">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-xl">schedule</span>
+</div>
+<span class="text-lg">Mon–Sat, 10am–8pm IST</span>
+</div>
+</div>
+</div>
+<form action="#" class="space-y-8" method="POST" onsubmit="event.preventDefault(); alert('Redirecting to WhatsApp...');">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+<div class="space-y-2">
+<label class="text-[10px] uppercase tracking-widest text-on-surface-variant/75 ml-4" for="name">Name</label>
+<input class="bg-surface-container-low/30 border border-outline-variant/20 focus:border-primary focus:ring-1 focus:ring-primary rounded-full px-6 py-4 outline-none w-full transition-all" id="name" placeholder="Your name" required="" type="text">
+</div>
+<div class="space-y-2">
+<label class="text-[10px] uppercase tracking-widest text-on-surface-variant/75 ml-4" for="phone">Phone</label>
+<input class="bg-surface-container-low/30 border border-outline-variant/20 focus:border-primary focus:ring-1 focus:ring-primary rounded-full px-6 py-4 outline-none w-full transition-all" id="phone" placeholder="Phone / WhatsApp" required="" type="tel">
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-[10px] uppercase tracking-widest text-on-surface-variant/75 ml-4" for="interest">Interest</label>
+<select class="bg-surface-container-low/30 border border-outline-variant/20 focus:border-primary focus:ring-1 focus:ring-primary rounded-full px-6 py-4 outline-none w-full appearance-none transition-all" id="interest">
+<option value="">Business type</option>
+<option value="startup">Startup</option>
+<option value="ecommerce">eCommerce</option>
+<option value="realestate">Luxury Real Estate</option>
+<option value="healthcare">Healthcare</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="text-[10px] uppercase tracking-widest text-on-surface-variant/75 ml-4" for="message">Message</label>
+<textarea class="bg-surface-container-low/30 border border-outline-variant/20 focus:border-primary focus:ring-1 focus:ring-primary rounded-[32px] px-6 py-6 outline-none w-full resize-none transition-all" id="message" placeholder="Tell me about your project..." required="" rows="5"></textarea>
+</div>
+<button class="primary-gradient-btn w-full py-6 rounded-full font-bold text-lg flex items-center justify-center gap-3 shadow-2xl hover:translate-y-[-2px] transition-transform active:scale-95" type="submit">
+<span class="material-symbols-outlined">send</span> Send via WhatsApp
+                    </button>
+</form>
+</div>
+</div>
+</section>
+</main>
+<footer class="bg-surface-container-lowest/50 py-16 border-t border-outline-variant/10">
+<div class="px-gutter max-w-container-max mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-12">
+<div>
+<img alt="Growth Rocks Logo" class="h-12 w-auto object-contain brightness-200 mb-6" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQ2PFZG-7SlPHttOKLjhlyus0sRmG339utjHewBm4j7gk6XlREywGopT9TluQAGxTcu2JPSfv74L5EkpDIfS53gAbhTcyfh0NOHE64vZnrv9dC1bmKcdh8ZJ8Egvd6qTYD_vxTT558dGce-G3cPWtVaJg3ZZLRmnpTVKToqYuoDhEVR1ASahYb6zAw9FYt1Fs4aKgM10io6hdiglS0B83FqYcHnc9svawqKY1gx0fXMKrE8y46Wbyrnlec4Dcdcv2SOvEkf4Sdjr8">
+<p class="text-on-surface-variant text-sm max-w-xs leading-relaxed opacity-80">
+                    Cinematic, conversion-obsessed sites for brands that refuse to look ordinary. We don't just build websites. We build growth.
+                </p>
+</div>
+<div class="flex flex-col md:items-end gap-6">
+<div class="flex gap-8 text-sm">
+<a class="nav-link" href="#about">About</a>
+<a class="nav-link" href="#services">Services</a>
+<a class="nav-link" href="#portfolio">Portfolio</a>
+<a class="nav-link" href="#pricing">Pricing</a>
+</div>
+<div class="text-on-surface-variant text-sm md:text-right opacity-60">
+                    Built by Zunain · Karnataka, India<br>
+                    © 2026 Growth Rocks. All rights reserved.
+                </div>
+</div>
+</div>
+</div>
+</footer>
+<script>
+    // WebGL Shader Logic (ANIMATION_2)
+    (function() {
+        const canvas = document.getElementById('shader-canvas-ANIMATION_2');
+        if (!canvas) return;
+
+        const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+        if (!gl) {
+            console.error('WebGL not supported');
+            return;
+        }
+
+        function syncSize() {
+            const parent = canvas.parentElement;
+            const dpr = window.devicePixelRatio || 1;
+            const w = parent.clientWidth;
+            const h = parent.clientHeight;
+            
+            if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+                canvas.width = w * dpr;
+                canvas.height = h * dpr;
+                gl.viewport(0, 0, canvas.width, canvas.height);
+            }
+        }
+
+        const vsSource = `
+            attribute vec2 a_position;
+            varying vec2 v_texCoord;
+            void main() {
+                v_texCoord = a_position * 0.5 + 0.5;
+                gl_Position = vec4(a_position, 0.0, 1.0);
+            }
+        `;
+
+        const fsSource = `
+            precision highp float;
+            varying vec2 v_texCoord;
+            uniform float u_time;
+            uniform vec2 u_resolution;
+
+            void main() {
+                vec2 uv = v_texCoord;
+                float time = u_time * 0.2;
+                float noise1 = sin(uv.x * 3.0 + time) * cos(uv.y * 2.0 - time);
+                float noise2 = cos(uv.x * 2.0 - time * 0.8) * sin(uv.y * 4.0 + time * 1.2);
+                vec3 color = vec3(0.01, 0.01, 0.015); 
+                vec3 blue = vec3(0.05, 0.1, 0.2); 
+                vec3 purple = vec3(0.1, 0.05, 0.15);
+                vec3 cyan = vec3(0.05, 0.15, 0.18);
+                float weight1 = smoothstep(-0.5, 1.0, noise1);
+                float weight2 = smoothstep(-0.5, 1.0, noise2);
+                color = mix(color, blue, weight1 * 0.3);
+                color = mix(color, purple, weight2 * 0.2);
+                color = mix(color, cyan, (weight1 * weight2) * 0.15);
+                float aurora = smoothstep(0.8, 0.0, uv.y + sin(uv.x * 5.0 + time) * 0.1);
+                color += cyan * aurora * 0.03;
+                gl_FragColor = vec4(color, 1.0);
+            }
+        `;
+
+        function createShader(gl, type, source) {
+            const shader = gl.createShader(type);
+            gl.shaderSource(shader, source);
+            gl.compileShader(shader);
+            if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+                console.error(gl.getShaderInfoLog(shader));
+                gl.deleteShader(shader);
+                return null;
+            }
+            return shader;
+        }
+
+        const program = gl.createProgram();
+        const vs = createShader(gl, gl.VERTEX_SHADER, vsSource);
+        const fs = createShader(gl, gl.FRAGMENT_SHADER, fsSource);
+        gl.attachShader(program, vs);
+        gl.attachShader(program, fs);
+        gl.linkProgram(program);
+        gl.useProgram(program);
+
+        const positionBuffer = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, -1,1, 1,-1, 1,1]), gl.STATIC_DRAW);
+
+        const positionLocation = gl.getAttribLocation(program, 'a_position');
+        gl.enableVertexAttribArray(positionLocation);
+        gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
+
+        const uTime = gl.getUniformLocation(program, 'u_time');
+        const uRes = gl.getUniformLocation(program, 'u_resolution');
+
+        window.addEventListener('resize', syncSize);
+        syncSize();
+
+        function render(t) {
+            gl.clearColor(0, 0, 0, 1);
+            gl.clear(gl.COLOR_BUFFER_BIT);
+            gl.uniform1f(uTime, t * 0.001);
+            gl.uniform2f(uRes, canvas.width, canvas.height);
+            gl.drawArrays(gl.TRIANGLES, 0, 6);
+            requestAnimationFrame(render);
+        }
+        requestAnimationFrame(render);
+    })();
+
+    // Custom Cursor & Spotlight Logic
+    const cursor = document.getElementById('cursor');
+    const spotlight = document.getElementById('spotlight');
+    
+    let mouseX = window.innerWidth / 2;
+    let mouseY = window.innerHeight / 2;
+    let currentX = mouseX;
+    let currentY = mouseY;
+
+    document.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        
+        // Immediate spotlight update for low latency
+        if(spotlight) {
+            spotlight.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
+        }
+    });
+
+    function animateCursor() {
+        const easing = 0.15;
+        currentX += (mouseX - currentX) * easing;
+        currentY += (mouseY - currentY) * easing;
+        
+        if(cursor) {
+            cursor.style.left = currentX + 'px';
+            cursor.style.top = currentY + 'px';
+        }
+        requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+
+    const interactiveElements = document.querySelectorAll('button, a, .glass-card, input, select, textarea');
+    interactiveElements.forEach(el => {
+        el.addEventListener('mouseenter', () => {
+            cursor.style.transform = 'translate(-50%, -50%) scale(3)';
+            cursor.style.backgroundColor = 'rgba(255,255,255,0.1)';
+        });
+        el.addEventListener('mouseleave', () => {
+            cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+            cursor.style.backgroundColor = 'transparent';
+        });
+    });
+
+    // Reveal on Scroll
+    const observerOptions = { threshold: 0.15, rootMargin: '0px 0px -50px 0px' };
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+            }
+        });
+    }, observerOptions);
+    document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
+
+    // 3D Tilt Effect
+    document.querySelectorAll('.glass-card').forEach(card => {
+        card.addEventListener('mousemove', e => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            
+            const rotateX = (y - centerY) / 20;
+            const rotateY = (centerX - x) / 20;
+            
+            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-8px)`;
+        });
+        
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(0)';
+        });
+    });
+
+    // Magnetic Button Effect
+    document.querySelectorAll('.primary-gradient-btn').forEach(btn => {
+        btn.addEventListener('mousemove', e => {
+            const rect = btn.getBoundingClientRect();
+            const x = e.clientX - rect.left - rect.width / 2;
+            const y = e.clientY - rect.top - rect.height / 2;
+            btn.style.transform = `translate3d(${x * 0.2}px, ${y * 0.2}px, 0) scale(1.05)`;
+        });
+        btn.addEventListener('mouseleave', () => {
+            btn.style.transform = 'translate3d(0, 0, 0) scale(1)';
+        });
+    });
+</script>
+
+
+</body></html>

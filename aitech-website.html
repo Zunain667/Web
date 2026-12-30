@@ -3,9 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI-TECH Computer Services & Training | Bidar</title>
-  <meta name="description" content="AI-TECH Computer Services & Training in Bidar offers expert computer training, government services, and IT solutions. Call 9686760071 today!" />
+  <title>AI-TECH Computer Services &amp; Training | Bidar, Karnataka</title>
+  <meta name="description" content="AI-TECH Computer Services &amp; Training in Bidar offers certified computer training, Digital India government services, and IT solutions. Call 9686760071 today!" />
+  <meta property="og:title" content="AI-TECH Computer Services &amp; Training | Bidar" />
+  <meta property="og:description" content="Certified computer courses, Digital India government services, and IT repair solutions in Bidar, Karnataka." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Sora:wght@300;400;600;800&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    "name": "AI-TECH Computer Services & Training",
+    "description": "Computer training institute, Digital India government documentation centre, and IT solutions provider in Bidar, Karnataka.",
+    "telephone": "+91-9686760071",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Bidar",
+      "addressRegion": "Karnataka",
+      "addressCountry": "IN"
+    },
+    "areaServed": "Bidar, Karnataka",
+    "openingHours": "Mo-Sa 09:00-19:00"
+  }
+  </script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -14,11 +38,14 @@
       --dark: #060f1e;
       --card: #0b1a30;
       --blue: #0a84ff;
+      --blue-dark: #0766cc;
       --cyan: #00d4ff;
       --gold: #f5a623;
       --text: #e2eaf5;
-      --muted: #7a93b4;
+      --muted: #8ea7c7;
       --border: rgba(0,212,255,0.15);
+      --danger: #ff7b7b;
+      --success: #4ecb71;
     }
 
     html { scroll-behavior: smooth; }
@@ -28,193 +55,445 @@
       background: var(--navy);
       color: var(--text);
       overflow-x: hidden;
+      line-height: 1.5;
     }
 
-    /* ─── NOISE OVERLAY ─── */
-    body::before {
-      content: '';
-      position: fixed; inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-      pointer-events: none; z-index: 0; opacity: 0.4;
+    /* ─── ACCESSIBILITY HELPERS ─── */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 1rem;
+      z-index: 200;
+      background: var(--cyan);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.75rem 1.25rem;
+      border-radius: 6px;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+      transition: top 0.2s ease;
+    }
+    .skip-link:focus,
+    .skip-link:focus-visible {
+      top: 1rem;
+      outline: 3px solid #fff;
+      outline-offset: 2px;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
     }
 
     /* ─── NAVBAR ─── */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+    }
+
     nav {
-      position: fixed; top: 0; width: 100%; z-index: 100;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 1rem 5vw;
-      background: rgba(2,11,24,0.85);
-      backdrop-filter: blur(18px);
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.75rem 5vw;
+      background: rgba(2,11,24,0.92);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
 
     .logo {
       font-family: 'Rajdhani', sans-serif;
-      font-size: 1.6rem; font-weight: 700; letter-spacing: 2px;
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: 2px;
       color: #fff;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      flex-shrink: 0;
     }
     .logo span { color: var(--cyan); }
 
-    .nav-links { display: flex; gap: 2rem; list-style: none; }
-    .nav-links a {
-      font-size: 0.85rem; font-weight: 600; letter-spacing: 1px;
-      text-transform: uppercase; color: var(--muted);
-      text-decoration: none; transition: color 0.3s;
+    .nav-links {
+      display: flex;
+      gap: 0.5rem;
+      list-style: none;
+      align-items: center;
     }
-    .nav-links a:hover { color: var(--cyan); }
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 0.4rem 0.75rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.25s, background 0.25s;
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--cyan);
+      background: rgba(0,212,255,0.08);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-shrink: 0;
+    }
 
     .nav-cta {
-      background: var(--blue); color: #fff;
-      padding: 0.55rem 1.4rem; border-radius: 4px;
-      font-size: 0.8rem; font-weight: 700; letter-spacing: 1px;
-      text-decoration: none; text-transform: uppercase;
-      transition: background 0.3s, transform 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      min-height: 40px;
+      background: var(--blue-dark);
+      color: #fff;
+      padding: 0.55rem 1.2rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-decoration: none;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: background 0.25s, color 0.25s, transform 0.2s;
     }
     .nav-cta:hover { background: var(--cyan); color: var(--navy); transform: translateY(-1px); }
+
+    .nav-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      background: rgba(0,212,255,0.08);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .nav-toggle:hover {
+      border-color: var(--cyan);
+      background: rgba(0,212,255,0.16);
+    }
+    .nav-toggle-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      width: 20px;
+    }
+    .nav-toggle-bars span {
+      display: block;
+      height: 2px;
+      width: 100%;
+      background: currentColor;
+      border-radius: 2px;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+    .nav-toggle[aria-expanded="true"] .nav-toggle-bars span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    .nav-toggle[aria-expanded="true"] .nav-toggle-bars span:nth-child(2) {
+      opacity: 0;
+    }
+    .nav-toggle[aria-expanded="true"] .nav-toggle-bars span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .mobile-nav {
+      background: rgba(2,11,24,0.98);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 5vw 1.5rem;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    }
+    .mobile-nav[hidden] { display: none; }
+    .mobile-nav ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .mobile-nav a {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0.65rem 0.9rem;
+      border-radius: 6px;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+    .mobile-nav a:hover {
+      background: rgba(0,212,255,0.1);
+      color: var(--cyan);
+    }
+    .mobile-nav .mobile-nav-cta {
+      margin-top: 0.5rem;
+      justify-content: center;
+      background: var(--blue-dark);
+      color: #fff;
+    }
+    .mobile-nav .mobile-nav-cta:hover {
+      background: var(--cyan);
+      color: var(--navy);
+    }
 
     /* ─── HERO ─── */
     #hero {
       min-height: 100vh;
-      display: flex; align-items: center; justify-content: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       text-align: center;
-      padding: 6rem 5vw 4rem;
+      padding: 6.5rem 5vw 4rem;
       position: relative;
       overflow: hidden;
     }
 
-    /* animated grid bg */
+    /* lightweight static grid bg (no continuous background-position repaint) */
     #hero::before {
       content: '';
-      position: absolute; inset: 0;
+      position: absolute;
+      inset: 0;
       background-image:
         linear-gradient(rgba(0,212,255,0.05) 1px, transparent 1px),
         linear-gradient(90deg, rgba(0,212,255,0.05) 1px, transparent 1px);
       background-size: 60px 60px;
-      animation: gridMove 20s linear infinite;
-    }
-    @keyframes gridMove {
-      0% { background-position: 0 0; }
-      100% { background-position: 60px 60px; }
+      pointer-events: none;
     }
 
     /* glowing orbs */
     #hero::after {
       content: '';
-      position: absolute; inset: 0;
+      position: absolute;
+      inset: 0;
       background:
         radial-gradient(ellipse 60% 50% at 20% 40%, rgba(10,132,255,0.18) 0%, transparent 70%),
         radial-gradient(ellipse 50% 40% at 80% 60%, rgba(0,212,255,0.12) 0%, transparent 70%);
       pointer-events: none;
     }
 
-    .hero-inner { position: relative; z-index: 1; max-width: 820px; }
+    .hero-inner { position: relative; z-index: 1; max-width: 820px; width: 100%; }
 
     .hero-badge {
       display: inline-block;
       background: rgba(0,212,255,0.1);
       border: 1px solid rgba(0,212,255,0.3);
       color: var(--cyan);
-      font-size: 0.72rem; font-weight: 700; letter-spacing: 3px;
-      padding: 0.4rem 1.2rem; border-radius: 100px;
-      text-transform: uppercase; margin-bottom: 1.8rem;
-      animation: fadeUp 0.8s ease both;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      padding: 0.4rem 1.2rem;
+      border-radius: 100px;
+      text-transform: uppercase;
+      margin-bottom: 1.8rem;
+      animation: fadeUp 0.6s ease both;
     }
 
     h1 {
       font-family: 'Rajdhani', sans-serif;
-      font-size: clamp(2.8rem, 7vw, 5.5rem);
-      font-weight: 700; line-height: 1.05; letter-spacing: -1px;
-      animation: fadeUp 0.9s ease 0.1s both;
+      font-size: clamp(2.4rem, 7vw, 5.5rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -1px;
+      animation: fadeUp 0.7s ease 0.08s both;
     }
     h1 em { font-style: normal; color: var(--cyan); }
     h1 .gold { color: var(--gold); }
 
     .hero-sub {
-      font-size: clamp(1rem, 2vw, 1.2rem);
-      color: var(--muted); line-height: 1.7; max-width: 560px;
+      font-size: clamp(0.95rem, 2vw, 1.2rem);
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 560px;
       margin: 1.4rem auto 2.5rem;
-      animation: fadeUp 0.9s ease 0.2s both;
+      animation: fadeUp 0.7s ease 0.16s both;
     }
 
     .hero-btns {
-      display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
-      animation: fadeUp 0.9s ease 0.3s both;
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeUp 0.7s ease 0.24s both;
     }
 
     .btn-primary {
-      background: var(--blue); color: #fff;
-      padding: 0.85rem 2rem; border-radius: 5px;
-      font-weight: 700; font-size: 0.9rem; letter-spacing: 0.5px;
-      text-decoration: none; transition: all 0.3s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      background: var(--blue-dark);
+      color: #fff;
+      padding: 0.85rem 2rem;
+      border-radius: 5px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+      text-decoration: none;
+      transition: background 0.25s, color 0.25s, transform 0.2s, box-shadow 0.25s;
       box-shadow: 0 0 30px rgba(10,132,255,0.35);
     }
     .btn-primary:hover { background: var(--cyan); color: var(--navy); transform: translateY(-2px); box-shadow: 0 0 40px rgba(0,212,255,0.5); }
 
     .btn-outline {
-      border: 1px solid var(--border); color: var(--text);
-      padding: 0.85rem 2rem; border-radius: 5px;
-      font-weight: 600; font-size: 0.9rem;
-      text-decoration: none; transition: all 0.3s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      border: 1px solid rgba(0,212,255,0.35);
+      color: var(--text);
+      padding: 0.85rem 2rem;
+      border-radius: 5px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: border-color 0.25s, color 0.25s;
     }
     .btn-outline:hover { border-color: var(--cyan); color: var(--cyan); }
 
     .hero-stats {
-      display: flex; gap: 3rem; justify-content: center; flex-wrap: wrap;
-      margin-top: 4rem; padding-top: 2.5rem;
+      display: flex;
+      gap: 3rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 4rem;
+      padding-top: 2.5rem;
       border-top: 1px solid var(--border);
-      animation: fadeUp 0.9s ease 0.4s both;
+      animation: fadeUp 0.7s ease 0.32s both;
     }
     .stat-num {
       font-family: 'Rajdhani', sans-serif;
-      font-size: 2.4rem; font-weight: 700; color: var(--cyan);
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--cyan);
     }
     .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem; letter-spacing: 1px; text-transform: uppercase; }
 
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(28px); }
+      from { opacity: 0; transform: translateY(20px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
     /* ─── SECTION COMMONS ─── */
-    section { padding: 6rem 5vw; position: relative; }
+    section {
+      padding: 6rem 5vw;
+      position: relative;
+      scroll-margin-top: 76px;
+    }
 
     .section-tag {
       display: inline-block;
-      color: var(--cyan); font-size: 0.72rem; font-weight: 700;
-      letter-spacing: 3px; text-transform: uppercase; margin-bottom: 0.8rem;
+      color: var(--cyan);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
     }
 
     h2 {
       font-family: 'Rajdhani', sans-serif;
-      font-size: clamp(2rem, 4vw, 3rem); font-weight: 700;
-      line-height: 1.1; margin-bottom: 1rem;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 1rem;
     }
     h2 span { color: var(--cyan); }
 
     .section-desc { color: var(--muted); max-width: 540px; line-height: 1.8; margin-bottom: 3rem; }
+
+    /* ─── CARD INQUIRY CTA ─── */
+    .card-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      margin-top: auto;
+      padding: 0.55rem 0.95rem;
+      min-height: 38px;
+      border-radius: 6px;
+      background: rgba(0,212,255,0.09);
+      border: 1px solid rgba(0,212,255,0.28);
+      color: var(--cyan);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-decoration: none;
+      align-self: flex-start;
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+    }
+    .card-cta:hover {
+      background: var(--cyan);
+      color: var(--navy);
+      border-color: var(--cyan);
+      transform: translateY(-1px);
+    }
 
     /* ─── SERVICES ─── */
     #services { background: var(--dark); }
 
     .services-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
       gap: 1.5rem;
     }
 
     .service-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 10px; padding: 2rem;
+      border-radius: 10px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
       transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
-      position: relative; overflow: hidden;
+      position: relative;
+      overflow: hidden;
+      min-width: 0;
     }
     .service-card::before {
       content: '';
-      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
       background: linear-gradient(90deg, var(--blue), var(--cyan));
-      transform: scaleX(0); transform-origin: left;
-      transition: transform 0.4s ease;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s ease;
     }
     .service-card:hover::before { transform: scaleX(1); }
     .service-card:hover {
@@ -224,21 +503,28 @@
     }
 
     .service-icon {
-      font-size: 2.2rem; margin-bottom: 1rem;
+      font-size: 2.2rem;
+      line-height: 1;
       display: inline-block;
     }
     .service-card h3 {
       font-family: 'Rajdhani', sans-serif;
-      font-size: 1.3rem; font-weight: 700; margin-bottom: 0.6rem;
+      font-size: 1.3rem;
+      font-weight: 700;
       letter-spacing: 0.5px;
     }
     .service-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.75; }
 
-    .tag-list { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.25rem 0 0.75rem; }
     .tag {
-      background: rgba(10,132,255,0.12); border: 1px solid rgba(10,132,255,0.25);
-      color: #7ab8ff; font-size: 0.72rem; font-weight: 600;
-      padding: 0.2rem 0.7rem; border-radius: 100px; letter-spacing: 0.5px;
+      background: rgba(10,132,255,0.12);
+      border: 1px solid rgba(10,132,255,0.25);
+      color: #8cc4ff;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.2rem 0.7rem;
+      border-radius: 100px;
+      letter-spacing: 0.5px;
     }
 
     /* ─── COURSES ─── */
@@ -246,15 +532,20 @@
 
     .courses-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
       gap: 1.2rem;
     }
 
     .course-card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 8px; padding: 1.6rem;
-      display: flex; flex-direction: column; gap: 0.8rem;
-      transition: all 0.3s;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+      min-width: 0;
     }
     .course-card:hover {
       border-color: rgba(245,166,35,0.4);
@@ -263,47 +554,62 @@
     }
 
     .course-level {
-      font-size: 0.7rem; font-weight: 700; letter-spacing: 2px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 2px;
       text-transform: uppercase;
     }
     .level-beg { color: #4ecb71; }
     .level-int { color: var(--gold); }
-    .level-adv { color: #ff6b6b; }
+    .level-adv { color: #ff7b7b; }
 
     .course-card h3 {
       font-family: 'Rajdhani', sans-serif;
-      font-size: 1.2rem; font-weight: 700;
+      font-size: 1.2rem;
+      font-weight: 700;
     }
     .course-card p { font-size: 0.83rem; color: var(--muted); line-height: 1.65; }
 
     .course-meta {
-      display: flex; gap: 1rem; margin-top: auto;
-      font-size: 0.78rem; color: var(--muted);
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
     }
-    .course-meta span::before { margin-right: 0.25rem; }
 
     /* ─── GOVERNMENT SERVICES ─── */
     #gov { background: var(--dark); }
 
     .gov-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
       gap: 1rem;
     }
 
     .gov-card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 8px; padding: 1.5rem; text-align: center;
-      transition: all 0.3s;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.55rem;
+      transition: border-color 0.3s, background 0.3s, transform 0.3s;
+      min-width: 0;
     }
     .gov-card:hover {
       border-color: rgba(0,212,255,0.35);
       background: rgba(11,26,48,0.9);
       transform: translateY(-3px);
     }
-    .gov-icon { font-size: 2rem; margin-bottom: 0.8rem; display: block; }
-    .gov-card h3 { font-family: 'Rajdhani', sans-serif; font-size: 1.05rem; font-weight: 700; margin-bottom: 0.4rem; }
-    .gov-card p { font-size: 0.8rem; color: var(--muted); }
+    .gov-icon { font-size: 2rem; line-height: 1; display: block; }
+    .gov-card h3 { font-family: 'Rajdhani', sans-serif; font-size: 1.05rem; font-weight: 700; }
+    .gov-card p { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.5rem; }
+    .gov-card .card-cta { align-self: center; }
 
     /* ─── WHY US ─── */
     #why { background: var(--navy); }
@@ -311,167 +617,472 @@
     .why-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 4rem; align-items: center;
+      gap: 4rem;
+      align-items: center;
     }
 
     .why-list { list-style: none; display: flex; flex-direction: column; gap: 1.2rem; }
     .why-item {
-      display: flex; gap: 1rem; align-items: flex-start;
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 8px; padding: 1.2rem 1.5rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.2rem 1.5rem;
       transition: border-color 0.3s;
     }
     .why-item:hover { border-color: rgba(0,212,255,0.3); }
     .why-check {
-      width: 28px; height: 28px; border-radius: 50%;
-      background: rgba(0,212,255,0.15); border: 1px solid rgba(0,212,255,0.4);
-      display: flex; align-items: center; justify-content: center;
-      color: var(--cyan); font-size: 0.85rem; flex-shrink: 0; margin-top: 2px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(0,212,255,0.15);
+      border: 1px solid rgba(0,212,255,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--cyan);
+      font-size: 0.85rem;
+      flex-shrink: 0;
+      margin-top: 2px;
     }
-    .why-item h4 { font-weight: 700; margin-bottom: 0.2rem; font-size: 0.95rem; }
+    .why-item h3 { font-weight: 700; margin-bottom: 0.2rem; font-size: 0.95rem; }
     .why-item p { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
 
     .why-visual {
-      position: relative; display: flex; align-items: center; justify-content: center;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .hex-grid {
-      display: grid; grid-template-columns: repeat(3, 100px);
-      gap: 12px; transform: rotate(-10deg);
+      display: grid;
+      grid-template-columns: repeat(3, 100px);
+      gap: 12px;
+      transform: rotate(-10deg);
     }
     .hex {
-      width: 100px; height: 115px;
+      width: 100px;
+      height: 115px;
       clip-path: polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center; text-align: center;
-      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.5px;
-      color: #fff; transition: transform 0.3s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #fff;
+      transition: transform 0.3s;
       cursor: default;
     }
-    .hex:hover { transform: scale(1.1); }
+    .hex:hover { transform: scale(1.08); }
     .hex-1 { background: linear-gradient(135deg, #0a84ff, #0051cc); }
-    .hex-2 { background: linear-gradient(135deg, #00d4ff, #0099bb); }
-    .hex-3 { background: linear-gradient(135deg, #f5a623, #cc7a00); }
-    .hex-4 { background: linear-gradient(135deg, #4ecb71, #2a8f4a); }
-    .hex-5 { background: linear-gradient(135deg, #ff6b6b, #cc3333); }
-    .hex-6 { background: linear-gradient(135deg, #b464ff, #7700cc); }
+    .hex-2 { background: linear-gradient(135deg, #00a8cc, #007799); }
+    .hex-3 { background: linear-gradient(135deg, #d68a10, #995c00); }
+    .hex-4 { background: linear-gradient(135deg, #35a856, #217339); }
+    .hex-5 { background: linear-gradient(135deg, #d94c4c, #a32626); }
+    .hex-6 { background: linear-gradient(135deg, #984ae0, #651cb0); }
     .hex span { font-size: 1.4rem; margin-bottom: 4px; }
 
     /* ─── CONTACT ─── */
     #contact { background: var(--dark); }
 
     .contact-grid {
-      display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; align-items: start;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 4rem;
+      align-items: start;
     }
 
-    .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+    .contact-info { display: flex; flex-direction: column; gap: 1.5rem; min-width: 0; }
 
     .info-item {
-      display: flex; gap: 1rem; align-items: flex-start;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
     }
     .info-icon {
-      width: 44px; height: 44px; border-radius: 8px;
-      background: rgba(10,132,255,0.12); border: 1px solid rgba(10,132,255,0.25);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.2rem; flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      background: rgba(10,132,255,0.12);
+      border: 1px solid rgba(10,132,255,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
     }
-    .info-item h4 { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.25rem; }
-    .info-item p, .info-item a { color: var(--text); font-weight: 600; font-size: 0.95rem; text-decoration: none; }
-    .info-item a:hover { color: var(--cyan); }
+    .info-item h3 {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.25rem;
+      font-weight: 700;
+    }
+    .info-item p { color: var(--text); font-weight: 600; font-size: 0.95rem; }
+    .info-item a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 0.2rem 0;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+    }
+    .info-item a:hover { color: var(--cyan); text-decoration: underline; }
+
+    .map-card {
+      margin-top: 0.5rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .map-card iframe {
+      width: 100%;
+      height: 220px;
+      border: 0;
+      display: block;
+    }
+    .map-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0.75rem 1rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+    .map-caption a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      color: var(--cyan);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .map-caption a:hover { text-decoration: underline; }
 
     .contact-form {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 12px; padding: 2.5rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2.25rem;
+      min-width: 0;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .contact-form.form-highlight {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(0,212,255,0.2);
     }
     .contact-form h3 {
-      font-family: 'Rajdhani', sans-serif; font-size: 1.5rem; font-weight: 700;
-      margin-bottom: 1.5rem;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    .form-intro {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 1.4rem;
     }
 
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 
-    .form-group { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
-    .form-group label { font-size: 0.78rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+    .form-group { display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: 0.45rem; min-width: 0; }
+    .form-group label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .form-group label .req { color: var(--cyan); margin-left: 2px; }
     .form-group input,
     .form-group select,
     .form-group textarea {
       background: rgba(255,255,255,0.04);
       border: 1px solid var(--border);
-      border-radius: 6px; padding: 0.75rem 1rem;
-      color: var(--text); font-family: 'Sora', sans-serif; font-size: 0.88rem;
-      outline: none; transition: border-color 0.3s;
+      border-radius: 6px;
+      padding: 0.75rem 1rem;
+      min-height: 44px;
+      color: var(--text);
+      font-family: 'Sora', sans-serif;
+      font-size: 0.9rem;
+      transition: border-color 0.25s, box-shadow 0.25s;
       width: 100%;
     }
     .form-group input:focus,
     .form-group select:focus,
-    .form-group textarea:focus { border-color: var(--cyan); }
-    .form-group select option { background: var(--card); }
-    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-group textarea:focus {
+      border-color: var(--cyan);
+      outline: 2px solid rgba(0,212,255,0.35);
+      outline-offset: 1px;
+    }
+    .form-group input[aria-invalid="true"],
+    .form-group select[aria-invalid="true"],
+    .form-group textarea[aria-invalid="true"] {
+      border-color: var(--danger);
+    }
+    .form-group select option,
+    .form-group select optgroup {
+      background: var(--card);
+      color: var(--text);
+    }
+    .form-group textarea { resize: vertical; min-height: 104px; }
+
+    .field-error {
+      font-size: 0.78rem;
+      color: var(--danger);
+      min-height: 1.2em;
+      line-height: 1.2;
+    }
 
     .form-submit {
-      width: 100%; padding: 0.9rem;
-      background: linear-gradient(135deg, var(--blue), var(--cyan));
-      color: #fff; border: none; border-radius: 6px;
-      font-family: 'Sora', sans-serif; font-size: 0.9rem; font-weight: 700;
-      cursor: pointer; letter-spacing: 0.5px;
-      transition: opacity 0.3s, transform 0.2s;
+      width: 100%;
+      min-height: 48px;
+      padding: 0.9rem 1.25rem;
+      background: linear-gradient(135deg, #0a68d6, #0088cc);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-family: 'Sora', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+      transition: opacity 0.25s, transform 0.2s, background 0.25s;
     }
-    .form-submit:hover { opacity: 0.85; transform: translateY(-1px); }
+    .form-submit:hover:not(:disabled) { opacity: 0.92; transform: translateY(-1px); }
+    .form-submit:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .form-status {
+      margin-top: 1rem;
+      padding: 0.9rem 1rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      display: none;
+    }
+    .form-status.is-visible { display: block; }
+    .form-status.is-info {
+      background: rgba(0,212,255,0.1);
+      border: 1px solid rgba(0,212,255,0.35);
+      color: var(--text);
+    }
+    .form-status.is-success {
+      background: rgba(78,203,113,0.12);
+      border: 1px solid rgba(78,203,113,0.45);
+      color: #c8f7d6;
+    }
+    .form-status.is-error {
+      background: rgba(255,123,123,0.12);
+      border: 1px solid rgba(255,123,123,0.45);
+      color: #ffd4d4;
+    }
+
+    .form-fallback {
+      margin-top: 1rem;
+      padding: 1.15rem;
+      border-radius: 8px;
+      background: rgba(2,11,24,0.75);
+      border: 1px solid rgba(245,166,35,0.4);
+    }
+    .form-fallback[hidden] { display: none; }
+    .form-fallback h4 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.1rem;
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+    }
+    .form-fallback p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 0.85rem;
+      line-height: 1.55;
+    }
+    .fallback-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+    .fallback-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      min-height: 42px;
+      padding: 0.55rem 1rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+    .fallback-btn:hover { transform: translateY(-1px); opacity: 0.92; }
+    .fallback-whatsapp { background: #1e8e4e; color: #fff; }
+    .fallback-call { background: var(--blue-dark); color: #fff; }
+    .fallback-email {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .fallback-email:hover { border-color: var(--cyan); color: var(--cyan); }
 
     /* ─── FOOTER ─── */
     footer {
-      background: var(--navy); border-top: 1px solid var(--border);
-      padding: 3rem 5vw 2rem; text-align: center;
+      background: var(--navy);
+      border-top: 1px solid var(--border);
+      padding: 3rem 5vw 2rem;
+      text-align: center;
     }
     .footer-logo {
-      font-family: 'Rajdhani', sans-serif; font-size: 1.8rem; font-weight: 700; margin-bottom: 0.5rem;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
     }
     .footer-logo span { color: var(--cyan); }
-    footer p { color: var(--muted); font-size: 0.82rem; margin-bottom: 0.4rem; }
-    .footer-copy { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.78rem; }
+    footer p { color: var(--muted); font-size: 0.84rem; margin-bottom: 0.4rem; }
+    .footer-phone {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      min-height: 40px;
+      padding: 0.3rem 0.75rem;
+      color: var(--cyan);
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 6px;
+    }
+    .footer-phone:hover { text-decoration: underline; background: rgba(0,212,255,0.08); }
+    .footer-copy {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
 
     /* ─── DIVIDER ─── */
     .divider {
-      height: 1px; background: linear-gradient(90deg, transparent, var(--border), transparent);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
       margin: 0;
     }
 
-    /* ─── SCROLL REVEAL ─── */
-    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
-    .reveal.visible { opacity: 1; transform: none; }
+    /* ─── SCROLL REVEAL (Progressive Enhancement: visible by default without JS) ─── */
+    html.js .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    html.js .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ─── REDUCED MOTION ─── */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      html.js .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
 
     /* ─── RESPONSIVE ─── */
     @media (max-width: 768px) {
       .nav-links { display: none; }
-      .why-grid, .contact-grid { grid-template-columns: 1fr; }
-      .why-visual { display: none; }
+      .nav-toggle { display: inline-flex; }
+      .why-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .why-visual, .hex-grid { display: none; }
       .form-row { grid-template-columns: 1fr; }
-      .hex-grid { display: none; }
       .hero-stats { gap: 1.5rem; }
+      section { padding: 4.5rem 5vw; }
+      .contact-form { padding: 1.5rem 1.25rem; }
+    }
+
+    @media (max-width: 420px) {
+      nav { padding: 0.65rem 4vw; gap: 0.5rem; }
+      .logo { font-size: 1.3rem; letter-spacing: 1.5px; }
+      .nav-cta { padding: 0.45rem 0.8rem; font-size: 0.74rem; letter-spacing: 0.5px; }
+      .hero-badge { letter-spacing: 1.5px; padding: 0.35rem 0.9rem; }
+      .service-card, .course-card, .gov-card { padding: 1.35rem; }
     }
   </style>
 </head>
 <body>
 
-<!-- ─── NAVBAR ─── -->
-<nav>
-  <div class="logo">AI<span>-TECH</span></div>
-  <ul class="nav-links">
-    <li><a href="#services">Services</a></li>
-    <li><a href="#courses">Courses</a></li>
-    <li><a href="#gov">Gov Services</a></li>
-    <li><a href="#why">Why Us</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-  <a href="tel:9686760071" class="nav-cta">📞 Call Now</a>
-</nav>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- ─── HEADER & NAVBAR ─── -->
+<header>
+  <nav aria-label="Primary navigation">
+    <a href="#hero" class="logo" aria-label="AI-TECH Home">AI<span>-TECH</span></a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#courses">Courses</a></li>
+      <li><a href="#gov">Gov Services</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="tel:+919686760071" class="nav-cta"><span aria-hidden="true">📞</span> Call Now</a>
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        aria-label="Toggle navigation menu"
+      >
+        <span class="nav-toggle-bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+    </div>
+  </nav>
+  <div id="mobile-nav" class="mobile-nav" hidden>
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#courses">Courses</a></li>
+      <li><a href="#gov">Gov Services</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="tel:+919686760071" class="mobile-nav-cta"><span aria-hidden="true">📞</span> Call 9686760071</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main-content" tabindex="-1">
 
 <!-- ─── HERO ─── -->
 <section id="hero">
   <div class="hero-inner">
-    <div class="hero-badge">🏆 Bidar's Trusted IT Institute</div>
+    <div class="hero-badge"><span aria-hidden="true">🏆</span> Bidar's Trusted IT Institute</div>
     <h1>
-      Empowering <em>Digital Skills</em><br/>
+      Empowering <em>Digital Skills</em><br />
       in <span class="gold">Bidar</span>, Karnataka
     </h1>
     <p class="hero-sub">
@@ -487,11 +1098,11 @@
         <div class="stat-label">Students Trained</div>
       </div>
       <div>
-        <div class="stat-num">20+</div>
-        <div class="stat-label">Courses Offered</div>
+        <div class="stat-num">8</div>
+        <div class="stat-label">Certified Courses</div>
       </div>
       <div>
-        <div class="stat-num">10+</div>
+        <div class="stat-num">10</div>
         <div class="stat-label">Gov Services</div>
       </div>
       <div>
@@ -512,7 +1123,7 @@
 
   <div class="services-grid reveal">
     <div class="service-card">
-      <div class="service-icon">💻</div>
+      <div class="service-icon" aria-hidden="true">💻</div>
       <h3>Computer Training</h3>
       <p>Comprehensive courses designed for students, professionals, and beginners. Learn at your own pace with expert guidance.</p>
       <div class="tag-list">
@@ -521,9 +1132,10 @@
         <span class="tag">DTP</span>
         <span class="tag">Internet</span>
       </div>
+      <a href="#contact" class="card-cta" data-inquiry-topic="Computer Training" data-inquiry-message="Hi AI-TECH, I would like details on fees and batch timings for Computer Training." aria-label="Inquire about Computer Training">Inquire Now <span aria-hidden="true">→</span></a>
     </div>
     <div class="service-card">
-      <div class="service-icon">🖥️</div>
+      <div class="service-icon" aria-hidden="true">🖥️</div>
       <h3>Programming Courses</h3>
       <p>Industry-relevant programming languages taught by experienced instructors with hands-on project experience.</p>
       <div class="tag-list">
@@ -532,19 +1144,21 @@
         <span class="tag">C++</span>
         <span class="tag">Web Dev</span>
       </div>
+      <a href="#contact" class="card-cta" data-inquiry-topic="Programming Courses" data-inquiry-message="Hi AI-TECH, I would like details on upcoming Programming Courses and batch schedules." aria-label="Inquire about Programming Courses">Inquire Now <span aria-hidden="true">→</span></a>
     </div>
     <div class="service-card">
-      <div class="service-icon">🔧</div>
-      <h3>Hardware & Repair</h3>
+      <div class="service-icon" aria-hidden="true">🔧</div>
+      <h3>Hardware &amp; Repair</h3>
       <p>Professional computer repair, maintenance, and troubleshooting services for individuals and businesses in Bidar.</p>
       <div class="tag-list">
         <span class="tag">PC Repair</span>
         <span class="tag">Networking</span>
         <span class="tag">AMC</span>
       </div>
+      <a href="#contact" class="card-cta" data-inquiry-topic="Hardware & Repair" data-inquiry-message="Hi AI-TECH, I need assistance with computer hardware repair or maintenance." aria-label="Inquire about Hardware and Repair">Request Service <span aria-hidden="true">→</span></a>
     </div>
     <div class="service-card">
-      <div class="service-icon">📋</div>
+      <div class="service-icon" aria-hidden="true">📋</div>
       <h3>Government Services</h3>
       <p>Fast, reliable processing of all major government documentation and digital services at affordable rates.</p>
       <div class="tag-list">
@@ -552,26 +1166,29 @@
         <span class="tag">PAN Card</span>
         <span class="tag">Passport</span>
       </div>
+      <a href="#contact" class="card-cta" data-inquiry-topic="Government Services" data-inquiry-message="Hi AI-TECH, I would like help with a Digital India / government documentation service." aria-label="Inquire about Government Services">Inquire Now <span aria-hidden="true">→</span></a>
     </div>
     <div class="service-card">
-      <div class="service-icon">🖨️</div>
-      <h3>DTP & Printing</h3>
+      <div class="service-icon" aria-hidden="true">🖨️</div>
+      <h3>DTP &amp; Printing</h3>
       <p>Desktop publishing, digital printing, and graphic design services for flyers, banners, certificates, and more.</p>
       <div class="tag-list">
         <span class="tag">Photoshop</span>
         <span class="tag">CorelDraw</span>
         <span class="tag">Printing</span>
       </div>
+      <a href="#contact" class="card-cta" data-inquiry-topic="DTP & Printing" data-inquiry-message="Hi AI-TECH, I would like to inquire about DTP, graphic design, or printing services." aria-label="Inquire about DTP and Printing">Request Quote <span aria-hidden="true">→</span></a>
     </div>
     <div class="service-card">
-      <div class="service-icon">🌐</div>
-      <h3>Internet & E-Services</h3>
+      <div class="service-icon" aria-hidden="true">🌐</div>
+      <h3>Internet &amp; E-Services</h3>
       <p>Online form filling, email setup, digital banking assistance, and all internet-based services under one roof.</p>
       <div class="tag-list">
         <span class="tag">Online Forms</span>
         <span class="tag">e-KYC</span>
         <span class="tag">DigiLocker</span>
       </div>
+      <a href="#contact" class="card-cta" data-inquiry-topic="Internet & E-Services" data-inquiry-message="Hi AI-TECH, I need help with online form filling or internet e-services." aria-label="Inquire about Internet and E-Services">Inquire Now <span aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
@@ -580,58 +1197,66 @@
 
 <!-- ─── COURSES ─── -->
 <section id="courses">
-  <div class="section-tag">Learn & Grow</div>
+  <div class="section-tag">Learn &amp; Grow</div>
   <h2>Featured <span>Courses</span></h2>
-  <p class="section-desc">Practical, job-ready courses that build real skills. All courses include certificate upon completion.</p>
+  <p class="section-desc">Practical, job-ready courses that build real skills. All 8 courses include a certificate upon completion.</p>
 
   <div class="courses-grid reveal">
     <div class="course-card">
       <span class="course-level level-beg">● Beginner</span>
       <h3>MS Office Complete</h3>
       <p>Word, Excel, PowerPoint, Access — master the most in-demand office productivity tools.</p>
-      <div class="course-meta"><span>📅 3 Months</span><span>🎓 Certificate</span></div>
+      <div class="course-meta"><span><span aria-hidden="true">📅</span> 3 Months</span><span><span aria-hidden="true">🎓</span> Certificate</span></div>
+      <a href="#contact" class="card-cta" data-inquiry-topic="MS Office Complete" data-inquiry-message="Hi AI-TECH, I want to enroll in the MS Office Complete (3 Months) course. Please share fees and batch timings." aria-label="Enroll in MS Office Complete">Enroll Now <span aria-hidden="true">→</span></a>
     </div>
     <div class="course-card">
       <span class="course-level level-beg">● Beginner</span>
       <h3>Basic Computer Course</h3>
       <p>Start from zero — learn typing, OS navigation, internet browsing, and email.</p>
-      <div class="course-meta"><span>📅 1 Month</span><span>🎓 Certificate</span></div>
+      <div class="course-meta"><span><span aria-hidden="true">📅</span> 1 Month</span><span><span aria-hidden="true">🎓</span> Certificate</span></div>
+      <a href="#contact" class="card-cta" data-inquiry-topic="Basic Computer Course" data-inquiry-message="Hi AI-TECH, I want to enroll in the Basic Computer Course (1 Month). Please share fees and batch timings." aria-label="Enroll in Basic Computer Course">Enroll Now <span aria-hidden="true">→</span></a>
     </div>
     <div class="course-card">
       <span class="course-level level-int">● Intermediate</span>
       <h3>Tally ERP 9 / Prime</h3>
       <p>Accounting, GST, inventory, payroll — complete business accounting software training.</p>
-      <div class="course-meta"><span>📅 2 Months</span><span>🎓 Certificate</span></div>
+      <div class="course-meta"><span><span aria-hidden="true">📅</span> 2 Months</span><span><span aria-hidden="true">🎓</span> Certificate</span></div>
+      <a href="#contact" class="card-cta" data-inquiry-topic="Tally ERP 9 / Prime" data-inquiry-message="Hi AI-TECH, I want to enroll in the Tally ERP 9 / Prime (2 Months) course. Please share fees and batch timings." aria-label="Enroll in Tally ERP 9 / Prime">Enroll Now <span aria-hidden="true">→</span></a>
     </div>
     <div class="course-card">
       <span class="course-level level-int">● Intermediate</span>
       <h3>Python Programming</h3>
       <p>From syntax to real projects — learn Python for automation, data, and web development.</p>
-      <div class="course-meta"><span>📅 3 Months</span><span>🎓 Certificate</span></div>
+      <div class="course-meta"><span><span aria-hidden="true">📅</span> 3 Months</span><span><span aria-hidden="true">🎓</span> Certificate</span></div>
+      <a href="#contact" class="card-cta" data-inquiry-topic="Python Programming" data-inquiry-message="Hi AI-TECH, I want to enroll in the Python Programming (3 Months) course. Please share fees and batch timings." aria-label="Enroll in Python Programming">Enroll Now <span aria-hidden="true">→</span></a>
     </div>
     <div class="course-card">
       <span class="course-level level-adv">● Advanced</span>
       <h3>Java Development</h3>
       <p>OOP, data structures, Spring basics — build job-ready Java development skills.</p>
-      <div class="course-meta"><span>📅 4 Months</span><span>🎓 Certificate</span></div>
+      <div class="course-meta"><span><span aria-hidden="true">📅</span> 4 Months</span><span><span aria-hidden="true">🎓</span> Certificate</span></div>
+      <a href="#contact" class="card-cta" data-inquiry-topic="Java Development" data-inquiry-message="Hi AI-TECH, I want to enroll in the Java Development (4 Months) course. Please share fees and batch timings." aria-label="Enroll in Java Development">Enroll Now <span aria-hidden="true">→</span></a>
     </div>
     <div class="course-card">
       <span class="course-level level-int">● Intermediate</span>
-      <h3>Web Design & Dev</h3>
+      <h3>Web Design &amp; Dev</h3>
       <p>HTML, CSS, JavaScript and responsive design — build beautiful websites from scratch.</p>
-      <div class="course-meta"><span>📅 3 Months</span><span>🎓 Certificate</span></div>
+      <div class="course-meta"><span><span aria-hidden="true">📅</span> 3 Months</span><span><span aria-hidden="true">🎓</span> Certificate</span></div>
+      <a href="#contact" class="card-cta" data-inquiry-topic="Web Design & Dev" data-inquiry-message="Hi AI-TECH, I want to enroll in the Web Design & Dev (3 Months) course. Please share fees and batch timings." aria-label="Enroll in Web Design and Dev">Enroll Now <span aria-hidden="true">→</span></a>
     </div>
     <div class="course-card">
       <span class="course-level level-beg">● Beginner</span>
-      <h3>DTP & Graphic Design</h3>
+      <h3>DTP &amp; Graphic Design</h3>
       <p>Photoshop, CorelDRAW, page layout — create stunning print and digital designs.</p>
-      <div class="course-meta"><span>📅 2 Months</span><span>🎓 Certificate</span></div>
+      <div class="course-meta"><span><span aria-hidden="true">📅</span> 2 Months</span><span><span aria-hidden="true">🎓</span> Certificate</span></div>
+      <a href="#contact" class="card-cta" data-inquiry-topic="DTP & Graphic Design" data-inquiry-message="Hi AI-TECH, I want to enroll in the DTP & Graphic Design (2 Months) course. Please share fees and batch timings." aria-label="Enroll in DTP and Graphic Design">Enroll Now <span aria-hidden="true">→</span></a>
     </div>
     <div class="course-card">
       <span class="course-level level-adv">● Advanced</span>
       <h3>C++ Programming</h3>
       <p>Core programming concepts, algorithms, and data structures in C++. Great for competitive programming.</p>
-      <div class="course-meta"><span>📅 3 Months</span><span>🎓 Certificate</span></div>
+      <div class="course-meta"><span><span aria-hidden="true">📅</span> 3 Months</span><span><span aria-hidden="true">🎓</span> Certificate</span></div>
+      <a href="#contact" class="card-cta" data-inquiry-topic="C++ Programming" data-inquiry-message="Hi AI-TECH, I want to enroll in the C++ Programming (3 Months) course. Please share fees and batch timings." aria-label="Enroll in C++ Programming">Enroll Now <span aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
@@ -646,54 +1271,64 @@
 
   <div class="gov-grid reveal">
     <div class="gov-card">
-      <span class="gov-icon">🪪</span>
+      <span class="gov-icon" aria-hidden="true">🪪</span>
       <h3>Aadhaar Card</h3>
-      <p>New registration, updates, corrections & prints</p>
+      <p>New registration, updates, corrections &amp; prints</p>
+      <a href="#contact" class="card-cta" data-inquiry-topic="Aadhaar Card" data-inquiry-message="Hi AI-TECH, I need assistance with Aadhaar Card registration, update, or print." aria-label="Inquire about Aadhaar Card service">Apply Now <span aria-hidden="true">→</span></a>
     </div>
     <div class="gov-card">
-      <span class="gov-icon">💳</span>
+      <span class="gov-icon" aria-hidden="true">💳</span>
       <h3>PAN Card</h3>
-      <p>New PAN, corrections, duplicate & e-PAN</p>
+      <p>New PAN, corrections, duplicate &amp; e-PAN</p>
+      <a href="#contact" class="card-cta" data-inquiry-topic="PAN Card" data-inquiry-message="Hi AI-TECH, I need assistance with PAN Card application or correction." aria-label="Inquire about PAN Card service">Apply Now <span aria-hidden="true">→</span></a>
     </div>
     <div class="gov-card">
-      <span class="gov-icon">📕</span>
+      <span class="gov-icon" aria-hidden="true">📕</span>
       <h3>Passport</h3>
-      <p>New passport, renewal & Tatkal applications</p>
+      <p>New passport, renewal &amp; Tatkal applications</p>
+      <a href="#contact" class="card-cta" data-inquiry-topic="Passport" data-inquiry-message="Hi AI-TECH, I need assistance with a Passport application or renewal." aria-label="Inquire about Passport service">Apply Now <span aria-hidden="true">→</span></a>
     </div>
     <div class="gov-card">
-      <span class="gov-icon">🏦</span>
+      <span class="gov-icon" aria-hidden="true">🏦</span>
       <h3>Bank Account</h3>
-      <p>Account opening assistance & KYC updates</p>
+      <p>Account opening assistance &amp; KYC updates</p>
+      <a href="#contact" class="card-cta" data-inquiry-topic="Bank Account" data-inquiry-message="Hi AI-TECH, I need assistance with Bank Account opening or KYC update." aria-label="Inquire about Bank Account service">Apply Now <span aria-hidden="true">→</span></a>
     </div>
     <div class="gov-card">
-      <span class="gov-icon">📜</span>
+      <span class="gov-icon" aria-hidden="true">📜</span>
       <h3>Caste Certificate</h3>
-      <p>Online application filing & document support</p>
+      <p>Online application filing &amp; document support</p>
+      <a href="#contact" class="card-cta" data-inquiry-topic="Caste Certificate" data-inquiry-message="Hi AI-TECH, I need assistance with a Caste Certificate online application." aria-label="Inquire about Caste Certificate service">Apply Now <span aria-hidden="true">→</span></a>
     </div>
     <div class="gov-card">
-      <span class="gov-icon">🚗</span>
+      <span class="gov-icon" aria-hidden="true">🚗</span>
       <h3>Driving Licence</h3>
-      <p>LL & DL applications, renewal assistance</p>
+      <p>LL &amp; DL applications, renewal assistance</p>
+      <a href="#contact" class="card-cta" data-inquiry-topic="Driving Licence" data-inquiry-message="Hi AI-TECH, I need assistance with Driving Licence (LL/DL) application or renewal." aria-label="Inquire about Driving Licence service">Apply Now <span aria-hidden="true">→</span></a>
     </div>
     <div class="gov-card">
-      <span class="gov-icon">📦</span>
+      <span class="gov-icon" aria-hidden="true">📦</span>
       <h3>GST Registration</h3>
-      <p>New GST registration & return filing help</p>
+      <p>New GST registration &amp; return filing help</p>
+      <a href="#contact" class="card-cta" data-inquiry-topic="GST Registration" data-inquiry-message="Hi AI-TECH, I need assistance with GST Registration or return filing." aria-label="Inquire about GST Registration service">Apply Now <span aria-hidden="true">→</span></a>
     </div>
     <div class="gov-card">
-      <span class="gov-icon">⚡</span>
+      <span class="gov-icon" aria-hidden="true">⚡</span>
       <h3>EB Bill Payment</h3>
-      <p>Electricity & utility bill payments online</p>
+      <p>Electricity &amp; utility bill payments online</p>
+      <a href="#contact" class="card-cta" data-inquiry-topic="EB Bill Payment" data-inquiry-message="Hi AI-TECH, I need assistance with Electricity / Utility Bill Payment." aria-label="Inquire about EB Bill Payment service">Apply Now <span aria-hidden="true">→</span></a>
     </div>
     <div class="gov-card">
-      <span class="gov-icon">📝</span>
+      <span class="gov-icon" aria-hidden="true">📝</span>
       <h3>Online Applications</h3>
       <p>Scholarships, jobs, and government schemes</p>
+      <a href="#contact" class="card-cta" data-inquiry-topic="Online Applications" data-inquiry-message="Hi AI-TECH, I need help filing an online scholarship, job, or government scheme application." aria-label="Inquire about Online Applications service">Apply Now <span aria-hidden="true">→</span></a>
     </div>
     <div class="gov-card">
-      <span class="gov-icon">🏠</span>
+      <span class="gov-icon" aria-hidden="true">🏠</span>
       <h3>Ration Card</h3>
-      <p>New ration card & member addition services</p>
+      <p>New ration card &amp; member addition services</p>
+      <a href="#contact" class="card-cta" data-inquiry-topic="Ration Card" data-inquiry-message="Hi AI-TECH, I need assistance with a Ration Card application or member update." aria-label="Inquire about Ration Card service">Apply Now <span aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
@@ -710,44 +1345,44 @@
 
       <ul class="why-list reveal">
         <li class="why-item">
-          <div class="why-check">✓</div>
+          <div class="why-check" aria-hidden="true">✓</div>
           <div>
-            <h4>Expert Instructors</h4>
+            <h3>Expert Instructors</h3>
             <p>Qualified, experienced trainers with real-world industry knowledge and a passion for teaching.</p>
           </div>
         </li>
         <li class="why-item">
-          <div class="why-check">✓</div>
+          <div class="why-check" aria-hidden="true">✓</div>
           <div>
-            <h4>Certified Courses</h4>
+            <h3>Certified Courses</h3>
             <p>All courses are certified — boost your resume and career prospects with recognized credentials.</p>
           </div>
         </li>
         <li class="why-item">
-          <div class="why-check">✓</div>
+          <div class="why-check" aria-hidden="true">✓</div>
           <div>
-            <h4>Affordable Fees</h4>
+            <h3>Affordable Fees</h3>
             <p>Quality education shouldn't break the bank. We offer competitive pricing with flexible payment options.</p>
           </div>
         </li>
         <li class="why-item">
-          <div class="why-check">✓</div>
+          <div class="why-check" aria-hidden="true">✓</div>
           <div>
-            <h4>Hands-on Learning</h4>
+            <h3>Hands-on Learning</h3>
             <p>Practical labs and real projects ensure you learn by doing, not just theory.</p>
           </div>
         </li>
         <li class="why-item">
-          <div class="why-check">✓</div>
+          <div class="why-check" aria-hidden="true">✓</div>
           <div>
-            <h4>One-Stop Centre</h4>
+            <h3>One-Stop Centre</h3>
             <p>Training, IT services, and government documentation — everything in one convenient location.</p>
           </div>
         </li>
       </ul>
     </div>
 
-    <div class="why-visual">
+    <div class="why-visual" aria-hidden="true">
       <div class="hex-grid">
         <div class="hex hex-1"><span>💻</span>MS Office</div>
         <div class="hex hex-2"><span>🐍</span>Python</div>
@@ -774,125 +1409,534 @@
   <div class="contact-grid reveal">
     <div class="contact-info">
       <div class="info-item">
-        <div class="info-icon">📞</div>
+        <div class="info-icon" aria-hidden="true">📞</div>
         <div>
-          <h4>Phone</h4>
-          <a href="tel:9686760071">9686760071</a>
+          <h3>Phone &amp; WhatsApp</h3>
+          <a href="tel:+919686760071">+91 96867 60071</a>
         </div>
       </div>
       <div class="info-item">
-        <div class="info-icon">📍</div>
+        <div class="info-icon" aria-hidden="true">📍</div>
         <div>
-          <h4>Location</h4>
-          <p>Bidar, Karnataka, India</p>
+          <h3>Location</h3>
+          <p>Bidar, Karnataka, India (Call for exact centre landmark)</p>
         </div>
       </div>
       <div class="info-item">
-        <div class="info-icon">🕐</div>
+        <div class="info-icon" aria-hidden="true">🕐</div>
         <div>
-          <h4>Working Hours</h4>
+          <h3>Working Hours</h3>
           <p>Mon – Sat: 9:00 AM – 7:00 PM</p>
         </div>
       </div>
       <div class="info-item">
-        <div class="info-icon">🏢</div>
+        <div class="info-icon" aria-hidden="true">🏢</div>
         <div>
-          <h4>Services</h4>
+          <h3>Services</h3>
           <p>Computer Training · Gov Services · IT Solutions</p>
         </div>
       </div>
 
-      <div style="margin-top:1rem; background:var(--card); border:1px solid var(--border); border-radius:10px; overflow:hidden;">
+      <div class="map-card">
         <iframe
-          src="https://maps.google.com/maps?q=Bidar,Karnataka&z=13&output=embed"
-          width="100%" height="220" style="border:0; display:block;" allowfullscreen loading="lazy">
-        </iframe>
+          title="Map showing Bidar, Karnataka — AI-TECH Computer Services and Training service area"
+          src="https://maps.google.com/maps?q=Bidar,Karnataka,India&z=13&output=embed"
+          width="100%"
+          height="220"
+          allowfullscreen
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+        <div class="map-caption">
+          <span>Service Area: Bidar, Karnataka</span>
+          <a href="https://www.google.com/maps/search/?api=1&query=Bidar,+Karnataka,+India" target="_blank" rel="noopener noreferrer">Open in Google Maps <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
     </div>
 
-    <div class="contact-form">
+    <form
+      id="contact-form"
+      class="contact-form"
+      name="aitech-contact"
+      method="POST"
+      data-netlify="true"
+      netlify-honeypot="bot-field"
+      novalidate
+    >
+      <input type="hidden" name="form-name" value="aitech-contact" />
+      <p class="sr-only">
+        <label for="bot-field">Don't fill this out if you're human:
+          <input id="bot-field" name="bot-field" type="text" tabindex="-1" autocomplete="off" />
+        </label>
+      </p>
+
       <h3>Send Us a Message</h3>
+      <p class="form-intro">Fill out the form below and our team will call or message you back within working hours.</p>
+
       <div class="form-row">
         <div class="form-group">
-          <label>First Name</label>
-          <input type="text" placeholder="Ravi" />
+          <label for="first-name">First Name <span class="req" aria-hidden="true">*</span></label>
+          <input
+            id="first-name"
+            name="firstName"
+            type="text"
+            placeholder="Ravi"
+            autocomplete="given-name"
+            required
+            aria-required="true"
+            aria-describedby="first-name-error"
+          />
+          <span class="field-error" id="first-name-error"></span>
         </div>
         <div class="form-group">
-          <label>Last Name</label>
-          <input type="text" placeholder="Kumar" />
+          <label for="last-name">Last Name</label>
+          <input
+            id="last-name"
+            name="lastName"
+            type="text"
+            placeholder="Kumar"
+            autocomplete="family-name"
+            aria-describedby="last-name-error"
+          />
+          <span class="field-error" id="last-name-error"></span>
         </div>
       </div>
+
       <div class="form-group">
-        <label>Phone Number</label>
-        <input type="tel" placeholder="+91 98765 43210" />
+        <label for="phone">Phone Number <span class="req" aria-hidden="true">*</span></label>
+        <input
+          id="phone"
+          name="phone"
+          type="tel"
+          placeholder="+91 98765 43210"
+          autocomplete="tel"
+          required
+          aria-required="true"
+          aria-describedby="phone-error"
+        />
+        <span class="field-error" id="phone-error"></span>
       </div>
+
       <div class="form-group">
-        <label>Email Address</label>
-        <input type="email" placeholder="ravi@example.com" />
+        <label for="email">Email Address</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          placeholder="ravi@example.com"
+          autocomplete="email"
+          aria-describedby="email-error"
+        />
+        <span class="field-error" id="email-error"></span>
       </div>
+
       <div class="form-group">
-        <label>Interested In</label>
-        <select>
-          <option value="">Select a service...</option>
-          <option>MS Office Course</option>
-          <option>Python Programming</option>
-          <option>Java Development</option>
-          <option>C++ Programming</option>
-          <option>Web Development</option>
-          <option>Tally ERP</option>
-          <option>DTP & Graphic Design</option>
-          <option>Basic Computer Course</option>
-          <option>Aadhaar Card Service</option>
-          <option>PAN Card Service</option>
-          <option>Passport Service</option>
-          <option>Other Government Service</option>
-          <option>Computer Repair</option>
+        <label for="service-interest">Interested In <span class="req" aria-hidden="true">*</span></label>
+        <select
+          id="service-interest"
+          name="serviceInterest"
+          required
+          aria-required="true"
+          aria-describedby="service-interest-error"
+        >
+          <option value="">Select a course or service...</option>
+          <optgroup label="Certified Courses">
+            <option value="MS Office Complete">MS Office Complete</option>
+            <option value="Basic Computer Course">Basic Computer Course</option>
+            <option value="Tally ERP 9 / Prime">Tally ERP 9 / Prime</option>
+            <option value="Python Programming">Python Programming</option>
+            <option value="Java Development">Java Development</option>
+            <option value="Web Design & Dev">Web Design &amp; Dev</option>
+            <option value="DTP & Graphic Design">DTP &amp; Graphic Design</option>
+            <option value="C++ Programming">C++ Programming</option>
+          </optgroup>
+          <optgroup label="Core Services">
+            <option value="Computer Training">Computer Training</option>
+            <option value="Programming Courses">Programming Courses</option>
+            <option value="Hardware & Repair">Hardware &amp; Repair</option>
+            <option value="Government Services">Government Services</option>
+            <option value="DTP & Printing">DTP &amp; Printing</option>
+            <option value="Internet & E-Services">Internet &amp; E-Services</option>
+          </optgroup>
+          <optgroup label="Digital India Government Services">
+            <option value="Aadhaar Card">Aadhaar Card</option>
+            <option value="PAN Card">PAN Card</option>
+            <option value="Passport">Passport</option>
+            <option value="Bank Account">Bank Account</option>
+            <option value="Caste Certificate">Caste Certificate</option>
+            <option value="Driving Licence">Driving Licence</option>
+            <option value="GST Registration">GST Registration</option>
+            <option value="EB Bill Payment">EB Bill Payment</option>
+            <option value="Online Applications">Online Applications</option>
+            <option value="Ration Card">Ration Card</option>
+          </optgroup>
         </select>
+        <span class="field-error" id="service-interest-error"></span>
       </div>
+
       <div class="form-group">
-        <label>Message</label>
-        <textarea placeholder="Tell us how we can help you..."></textarea>
+        <label for="message">Message <span class="req" aria-hidden="true">*</span></label>
+        <textarea
+          id="message"
+          name="message"
+          placeholder="Tell us how we can help you..."
+          required
+          aria-required="true"
+          aria-describedby="message-error"
+        ></textarea>
+        <span class="field-error" id="message-error"></span>
       </div>
-      <button class="form-submit">Send Message →</button>
-    </div>
+
+      <button type="submit" id="form-submit-btn" class="form-submit">Send Message <span aria-hidden="true">→</span></button>
+
+      <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+
+      <div id="form-fallback" class="form-fallback" hidden>
+        <h4>Instant Direct Contact Options</h4>
+        <p>Your details are ready below — reach AI-TECH directly on WhatsApp, by phone, or via email so your inquiry isn't delayed.</p>
+        <div class="fallback-actions">
+          <a id="fallback-whatsapp" class="fallback-btn fallback-whatsapp" href="https://wa.me/919686760071" target="_blank" rel="noopener noreferrer">Send on WhatsApp</a>
+          <a id="fallback-call" class="fallback-btn fallback-call" href="tel:+919686760071">Call 9686760071</a>
+          <a id="fallback-email" class="fallback-btn fallback-email" href="mailto:?subject=AI-TECH%20Inquiry">Open Email Draft</a>
+        </div>
+      </div>
+    </form>
   </div>
 </section>
+
+</main>
 
 <!-- ─── FOOTER ─── -->
 <footer>
   <div class="footer-logo">AI<span>-TECH</span></div>
-  <p>Computer Services & Training | Bidar, Karnataka</p>
-  <p>📞 <a href="tel:9686760071" style="color:var(--cyan); text-decoration:none;">9686760071</a></p>
+  <p>Computer Services &amp; Training | Bidar, Karnataka</p>
+  <p>
+    <a href="tel:+919686760071" class="footer-phone"><span aria-hidden="true">📞</span> +91 96867 60071</a>
+  </p>
   <div class="footer-copy">
-    © 2024 AI-TECH Computer Services & Training. All rights reserved. | Empowering Digital Skills in Bidar
+    © 2026 AI-TECH Computer Services &amp; Training. All rights reserved. | Empowering Digital Skills in Bidar
   </div>
 </footer>
 
 <script>
-  // Scroll reveal
+(function () {
+  'use strict';
+
+  // ─── 1. PROGRESSIVE SCROLL REVEAL WITH FAILSAFE ───
   const reveals = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-  }, { threshold: 0.1 });
-  reveals.forEach(el => observer.observe(el));
+  const showAllReveals = () => reveals.forEach((el) => el.classList.add('visible'));
 
-  // Smooth nav highlight
-  const sections = document.querySelectorAll('section[id]');
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+    reveals.forEach((el) => observer.observe(el));
+    // Failsafe ensures content below the hero can never remain hidden
+    window.setTimeout(showAllReveals, 1500);
+  } else {
+    showAllReveals();
+  }
+
+  // ─── 2. ACCESSIBLE MOBILE NAVIGATION DRAWER ───
+  const navToggle = document.getElementById('nav-toggle');
+  const mobileNav = document.getElementById('mobile-nav');
+  const headerEl = document.querySelector('header');
+
+  const closeMobileNav = (restoreFocus) => {
+    if (!navToggle || !mobileNav || mobileNav.hidden) return;
+    mobileNav.hidden = true;
+    navToggle.setAttribute('aria-expanded', 'false');
+    if (restoreFocus) navToggle.focus();
+  };
+
+  const openMobileNav = () => {
+    if (!navToggle || !mobileNav) return;
+    mobileNav.hidden = false;
+    navToggle.setAttribute('aria-expanded', 'true');
+    const firstLink = mobileNav.querySelector('a');
+    if (firstLink) firstLink.focus();
+  };
+
+  if (navToggle && mobileNav) {
+    navToggle.addEventListener('click', () => {
+      const isExpanded = navToggle.getAttribute('aria-expanded') === 'true';
+      if (isExpanded) {
+        closeMobileNav(false);
+      } else {
+        openMobileNav();
+      }
+    });
+
+    mobileNav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => closeMobileNav(false));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !mobileNav.hidden) {
+        closeMobileNav(true);
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!mobileNav.hidden && headerEl && !headerEl.contains(e.target)) {
+        closeMobileNav(false);
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 768 && !mobileNav.hidden) {
+        closeMobileNav(false);
+      }
+    }, { passive: true });
+  }
+
+  // ─── 3. PASSIVE / RAF-THROTTLED NAV HIGHLIGHT ───
+  const sections = document.querySelectorAll('main section[id]');
   const navLinks = document.querySelectorAll('.nav-links a');
-  window.addEventListener('scroll', () => {
+  let scrollTicking = false;
+
+  const updateActiveNav = () => {
     let current = '';
-    sections.forEach(s => {
-      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    const scrollPos = window.scrollY + 130;
+    sections.forEach((sec) => {
+      if (scrollPos >= sec.offsetTop) current = sec.id;
     });
-    navLinks.forEach(a => {
-      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--cyan)' : '';
+    navLinks.forEach((link) => {
+      const isCurrent = link.getAttribute('href') === '#' + current;
+      link.classList.toggle('active', isCurrent);
+      if (isCurrent) {
+        link.setAttribute('aria-current', 'true');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+    scrollTicking = false;
+  };
+
+  window.addEventListener('scroll', () => {
+    if (!scrollTicking) {
+      window.requestAnimationFrame(updateActiveNav);
+      scrollTicking = true;
+    }
+  }, { passive: true });
+
+  // ─── 4. CARD-TO-CONTACT INQUIRY PREFILL ───
+  const form = document.getElementById('contact-form');
+  const firstNameInput = document.getElementById('first-name');
+  const lastNameInput = document.getElementById('last-name');
+  const phoneInput = document.getElementById('phone');
+  const emailInput = document.getElementById('email');
+  const serviceSelect = document.getElementById('service-interest');
+  const messageInput = document.getElementById('message');
+  const submitBtn = document.getElementById('form-submit-btn');
+  const statusBanner = document.getElementById('form-status');
+  const fallbackPanel = document.getElementById('form-fallback');
+  const fallbackWhatsapp = document.getElementById('fallback-whatsapp');
+  const fallbackEmail = document.getElementById('fallback-email');
+
+  let lastAutoMessage = '';
+
+  const setFieldError = (input, errorMsg) => {
+    const errorEl = document.getElementById(input.id + '-error');
+    if (errorMsg) {
+      input.setAttribute('aria-invalid', 'true');
+      if (errorEl) errorEl.textContent = errorMsg;
+    } else {
+      input.removeAttribute('aria-invalid');
+      if (errorEl) errorEl.textContent = '';
+    }
+  };
+
+  document.querySelectorAll('.card-cta[data-inquiry-topic]').forEach((cta) => {
+    cta.addEventListener('click', (e) => {
+      e.preventDefault();
+      const topic = cta.getAttribute('data-inquiry-topic') || '';
+      const defaultMsg = cta.getAttribute('data-inquiry-message') || '';
+
+      if (serviceSelect && topic) {
+        serviceSelect.value = topic;
+        setFieldError(serviceSelect, '');
+      }
+      if (messageInput && (!messageInput.value.trim() || messageInput.value === lastAutoMessage)) {
+        messageInput.value = defaultMsg;
+        lastAutoMessage = defaultMsg;
+        setFieldError(messageInput, '');
+      }
+
+      const contactSection = document.getElementById('contact');
+      if (contactSection) {
+        contactSection.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      }
+      if (form) {
+        form.classList.add('form-highlight');
+        window.setTimeout(() => form.classList.remove('form-highlight'), 1600);
+      }
+      if (firstNameInput) {
+        window.setTimeout(() => firstNameInput.focus({ preventScroll: true }), 250);
+      }
     });
   });
 
-  // Form submit
-  document.querySelector('.form-submit').addEventListener('click', () => {
-    alert('Thank you! We will contact you shortly at 9686760071.');
-  });
+  // ─── 5. FORM VALIDATION, SUBMISSION & FALLBACK RECOVERY ───
+  const validateField = (input) => {
+    const val = input.value.trim();
+    if (input === firstNameInput) {
+      if (!val) {
+        setFieldError(input, 'Please enter your first name.');
+        return false;
+      }
+      setFieldError(input, '');
+      return true;
+    }
+    if (input === phoneInput) {
+      const digits = val.replace(/\D/g, '');
+      if (!val) {
+        setFieldError(input, 'Please enter your phone number.');
+        return false;
+      }
+      if (digits.length < 10 || digits.length > 15) {
+        setFieldError(input, 'Please enter a valid 10-digit phone number.');
+        return false;
+      }
+      setFieldError(input, '');
+      return true;
+    }
+    if (input === emailInput) {
+      if (val && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+        setFieldError(input, 'Please enter a valid email address.');
+        return false;
+      }
+      setFieldError(input, '');
+      return true;
+    }
+    if (input === serviceSelect) {
+      if (!val) {
+        setFieldError(input, 'Please select a course or service.');
+        return false;
+      }
+      setFieldError(input, '');
+      return true;
+    }
+    if (input === messageInput) {
+      if (!val) {
+        setFieldError(input, 'Please enter a short message about your inquiry.');
+        return false;
+      }
+      setFieldError(input, '');
+      return true;
+    }
+    return true;
+  };
+
+  const setStatus = (type, text) => {
+    if (!statusBanner) return;
+    statusBanner.className = 'form-status is-visible is-' + type;
+    statusBanner.textContent = text;
+  };
+
+  const updateFallbackLinks = () => {
+    const fullName = [firstNameInput.value.trim(), lastNameInput.value.trim()].filter(Boolean).join(' ');
+    const phone = phoneInput.value.trim();
+    const email = emailInput.value.trim();
+    const topic = serviceSelect.value.trim() || 'General Inquiry';
+    const msg = messageInput.value.trim();
+
+    const summaryLines = [
+      'Hello AI-TECH Bidar,',
+      'Name: ' + (fullName || 'Not provided'),
+      'Phone: ' + (phone || 'Not provided'),
+      email ? 'Email: ' + email : null,
+      'Interested In: ' + topic,
+      'Message: ' + (msg || 'Please contact me with details.')
+    ].filter(Boolean).join('\n');
+
+    if (fallbackWhatsapp) {
+      fallbackWhatsapp.href = 'https://wa.me/919686760071?text=' + encodeURIComponent(summaryLines);
+    }
+    if (fallbackEmail) {
+      fallbackEmail.href = 'mailto:?subject=' + encodeURIComponent('AI-TECH Inquiry: ' + topic) + '&body=' + encodeURIComponent(summaryLines);
+    }
+  };
+
+  if (form) {
+    [firstNameInput, phoneInput, emailInput, serviceSelect, messageInput].forEach((field) => {
+      if (!field) return;
+      field.addEventListener('blur', () => validateField(field));
+      field.addEventListener('input', () => {
+        if (field.getAttribute('aria-invalid') === 'true') validateField(field);
+      });
+      field.addEventListener('change', () => {
+        if (field.getAttribute('aria-invalid') === 'true') validateField(field);
+      });
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const fieldsToCheck = [firstNameInput, phoneInput, emailInput, serviceSelect, messageInput];
+      let firstInvalid = null;
+
+      fieldsToCheck.forEach((field) => {
+        if (field && !validateField(field) && !firstInvalid) {
+          firstInvalid = field;
+        }
+      });
+
+      if (firstInvalid) {
+        setStatus('error', 'Please fix the highlighted fields before sending your message.');
+        if (fallbackPanel) fallbackPanel.hidden = true;
+        firstInvalid.focus();
+        return;
+      }
+
+      // Honeypot check
+      const botField = document.getElementById('bot-field');
+      if (botField && botField.value.trim()) {
+        setStatus('success', 'Thank you! Your inquiry has been received.');
+        form.reset();
+        return;
+      }
+
+      const originalBtnText = submitBtn.innerHTML;
+      submitBtn.disabled = true;
+      submitBtn.setAttribute('aria-busy', 'true');
+      submitBtn.textContent = 'Sending...';
+      if (fallbackPanel) fallbackPanel.hidden = true;
+      setStatus('info', 'Submitting your inquiry...');
+
+      try {
+        const formData = new FormData(form);
+        const encoded = new URLSearchParams(formData).toString();
+        const response = await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: encoded
+        });
+
+        if (!response.ok) {
+          throw new Error('Submission returned status ' + response.status);
+        }
+
+        setStatus('success', 'Thank you! Your inquiry has been sent. Our team will reach out to you shortly at 9686760071.');
+        form.reset();
+        lastAutoMessage = '';
+      } catch (_err) {
+        updateFallbackLinks();
+        setStatus('error', 'We could not send your form automatically right now. Please use one of the instant contact options below so we receive your inquiry immediately.');
+        if (fallbackPanel) fallbackPanel.hidden = false;
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.removeAttribute('aria-busy');
+        submitBtn.innerHTML = originalBtnText;
+      }
+    });
+  }
+})();
 </script>
 </body>
 </html>
